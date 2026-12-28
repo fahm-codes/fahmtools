@@ -1,12 +1,15 @@
 <div align="center">
 
-<img src="docs/fahmtools-banner.svg" alt="FahmTools — Offline Digital Toolkit" width="520" />
+<img src="docs/fahmtools-icon.png" alt="FahmTools Logo" width="136" />
+
+# FAHM**TOOLS**
+<sub>**ALL-IN-ONE UTILITY TOOLKIT • FAHMWORLD**</sub>
 
 ### Private, offline-first utility toolkit for Web & Android — powered by `Ember/Vite` & `Flutter`.
 
 <p>
   <a href="https://github.com/fahm-codes/fahmtools/releases/latest">
-    <img src="https://img.shields.io/github/v/release/fahm-codes/fahmtools?label=release&color=0891b2&style=flat" alt="Latest Release" />
+    <img src="https://img.shields.io/github/v/release/fahm-codes/fahmtools?label=release&color=f06d42&style=flat" alt="Latest Release" />
   </a>
   <a href="https://github.com/fahm-codes/fahmtools/actions/workflows/release-apk.yml">
     <img src="https://img.shields.io/github/actions/workflow/status/fahm-codes/fahmtools/release-apk.yml?label=android&style=flat" alt="Android Build" />
@@ -46,7 +49,7 @@ Grab the latest compiled Android APK directly from GitHub Releases:
 
 <p>
   <a href="https://github.com/fahm-codes/fahmtools/releases/latest/download/fahmtools-release.apk">
-    <img src="https://img.shields.io/badge/Download-Latest%20APK%20(Android)-0891b2?style=for-the-badge&logo=android&logoColor=white" alt="Download Latest Android APK" />
+    <img src="https://img.shields.io/badge/Download-Latest%20APK%20(Android)-f06d42?style=for-the-badge&logo=android&logoColor=white" alt="Download Latest Android APK" />
   </a>
   <a href="https://github.com/fahm-codes/fahmtools/releases">
     <img src="https://img.shields.io/badge/View-All%20Releases-374151?style=for-the-badge&logo=github&logoColor=white" alt="View All Releases" />

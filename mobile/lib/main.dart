@@ -667,14 +667,14 @@ class _FahmShellState extends State<FahmShell> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('fahmtools', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, fontStyle: FontStyle.italic, color: p.fg)),
-                          Text('indie tools · v1.1.0', style: TextStyle(fontFamily: 'monospace', fontSize: 11, color: p.mutedFg)),
+                          Text('indie tools · v1.1.1', style: TextStyle(fontFamily: 'monospace', fontSize: 11, color: p.mutedFg)),
                         ],
                       ),
                     ),
                     Container(
-                      width: 44,
-                      height: 44,
-                      decoration: BoxDecoration(color: const Color(0xFFFAF5E6), border: Border.all(color: p.primary, width: 2)),
+                      width: 46,
+                      height: 46,
+                      decoration: BoxDecoration(color: const Color(0xFF141C28), border: Border.all(color: p.primary, width: 2)),
                       child: Image.asset('assets/mascot.jpg', fit: BoxFit.cover),
                     ),
                   ],
@@ -777,7 +777,7 @@ class _FahmShellState extends State<FahmShell> {
                     title: const Text('About'),
                     onTap: () {
                       Navigator.of(context).pop();
-                      _openInfoDialog('About fahmtools', 'fahmtools v1.1.0 — full offline-first toolkit by fahm-codes. 26 native Android tools live now, plus the complete catalog marked Upcoming (already live on web).');
+                      _openInfoDialog('About fahmtools', 'fahmtools v1.1.1 — full offline-first toolkit by fahm-codes. 26 native Android tools live now, plus the complete catalog marked Upcoming (already live on web).');
                     },
                   ),
                 ],
