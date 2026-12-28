@@ -29,6 +29,7 @@ class FahmToolsApp extends StatefulWidget {
 
 class _FahmToolsAppState extends State<FahmToolsApp> {
   String _themeId = 'fahm';
+  String _fontId = 'default';
   bool _isDark = false;
   bool _showHeroArt = true;
   int _heroIdx = 0;
@@ -50,6 +51,7 @@ class _FahmToolsAppState extends State<FahmToolsApp> {
         _storageOn = enabled;
         if (enabled) {
           _themeId = prefs.getString('ft_theme') ?? 'fahm';
+          _fontId = prefs.getString('ft_font') ?? 'default';
           _isDark = prefs.getBool('ft_dark') ?? false;
           _showHeroArt = prefs.getBool('ft_hero') ?? true;
           _starred = prefs.getStringList('ft_starred') ?? [];
@@ -64,6 +66,7 @@ class _FahmToolsAppState extends State<FahmToolsApp> {
       await prefs.setBool('ft_storage', _storageOn);
       if (_storageOn) {
         await prefs.setString('ft_theme', _themeId);
+        await prefs.setString('ft_font', _fontId);
         await prefs.setBool('ft_dark', _isDark);
         await prefs.setBool('ft_hero', _showHeroArt);
         await prefs.setStringList('ft_starred', _starred);
@@ -87,12 +90,14 @@ class _FahmToolsAppState extends State<FahmToolsApp> {
     final palette = resolveCanonPalette(_themeId, _isDark);
     return CanonScope(
       palette: palette,
+      fontId: _fontId,
       child: MaterialApp(
         title: 'fahmtools',
         debugShowCheckedModeBanner: false,
-        theme: buildMaterialTheme(palette),
+        theme: buildMaterialTheme(palette, _fontId),
         home: FahmShell(
           themeId: _themeId,
+          fontId: _fontId,
           isDark: _isDark,
           showHeroArt: _showHeroArt,
           heroIdx: _heroIdx,
@@ -104,6 +109,10 @@ class _FahmToolsAppState extends State<FahmToolsApp> {
           },
           onSetTheme: (id) {
             setState(() => _themeId = id);
+            _savePrefs();
+          },
+          onSetFont: (id) {
+            setState(() => _fontId = id);
             _savePrefs();
           },
           onSetShowHero: (v) {
@@ -126,6 +135,7 @@ class FahmShell extends StatefulWidget {
   const FahmShell({
     super.key,
     required this.themeId,
+    required this.fontId,
     required this.isDark,
     required this.showHeroArt,
     required this.heroIdx,
@@ -133,6 +143,7 @@ class FahmShell extends StatefulWidget {
     required this.starred,
     required this.onToggleDark,
     required this.onSetTheme,
+    required this.onSetFont,
     required this.onSetShowHero,
     required this.onShuffleHero,
     required this.onToggleStorage,
@@ -140,6 +151,7 @@ class FahmShell extends StatefulWidget {
   });
 
   final String themeId;
+  final String fontId;
   final bool isDark;
   final bool showHeroArt;
   final int heroIdx;
@@ -147,6 +159,7 @@ class FahmShell extends StatefulWidget {
   final List<String> starred;
   final VoidCallback onToggleDark;
   final ValueChanged<String> onSetTheme;
+  final ValueChanged<String> onSetFont;
   final ValueChanged<bool> onSetShowHero;
   final VoidCallback onShuffleHero;
   final ValueChanged<bool> onToggleStorage;
@@ -307,7 +320,46 @@ class _FahmShellState extends State<FahmShell> {
                     },
                   ),
                   const SizedBox(height: 14),
-                  Text('COLOUR PALETTE', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: p.mutedFg)),
+                  Text('FONT STYLE', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: p.mutedFg)),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final f in kCanonFonts)
+                        InkWell(
+                          onTap: () {
+                            widget.onSetFont(f.id);
+                            setModal(() {});
+                          },
+                          child: Container(
+                            width: 116,
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 9),
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: widget.fontId == f.id ? p.primary : p.bg,
+                              border: Border.all(
+                                color: widget.fontId == f.id ? p.primary : p.borderStrong,
+                                width: widget.fontId == f.id ? 2 : 1,
+                              ),
+                            ),
+                            child: Text(
+                              f.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontFamily: f.family,
+                                fontSize: f.id == 'silkscreen' ? 11 : 13,
+                                fontWeight: FontWeight.w700,
+                                color: widget.fontId == f.id ? p.primaryFg : p.fg,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  Text('COLOUR THEME', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: p.mutedFg)),
                   const SizedBox(height: 6),
                   Wrap(
                     spacing: 6,
@@ -332,14 +384,17 @@ class _FahmShellState extends State<FahmShell> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Row(
-                                  children: [
-                                    Expanded(child: Container(height: 12, color: th.resolve(widget.isDark).bg)),
-                                    Expanded(child: Container(height: 12, color: th.resolve(widget.isDark).primary)),
-                                  ],
+                                Container(
+                                  decoration: BoxDecoration(border: Border.all(color: p.borderStrong, width: 1)),
+                                  child: Row(
+                                    children: [
+                                      Expanded(child: Container(height: 12, color: th.resolve(widget.isDark).bg)),
+                                      Expanded(child: Container(height: 12, color: th.resolve(widget.isDark).primary)),
+                                    ],
+                                  ),
                                 ),
                                 const SizedBox(height: 4),
-                                Text(th.name, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                                Text(th.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
                               ],
                             ),
                           ),
@@ -696,7 +751,7 @@ class _FahmShellState extends State<FahmShell> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('fahmtools', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, fontStyle: FontStyle.italic, color: p.fg)),
-                          Text('indie tools · v1.2.0', style: TextStyle(fontFamily: 'monospace', fontSize: 11, color: p.mutedFg)),
+                          Text('indie tools · v1.2.1', style: TextStyle(fontFamily: 'monospace', fontSize: 11, color: p.mutedFg)),
                         ],
                       ),
                     ),
@@ -806,7 +861,7 @@ class _FahmShellState extends State<FahmShell> {
                     title: const Text('About'),
                     onTap: () {
                       Navigator.of(context).pop();
-                      _openInfoDialog('About fahmtools', 'fahmtools v1.2.0 — full offline-first toolkit by fahm-codes. 51 native Android tools live now (plus Pixel 8-Bit font theme), and the remaining 57 heavy WASM/media tools marked Upcoming (live on web).');
+                      _openInfoDialog('About fahmtools', 'fahmtools v1.2.1 — full offline-first toolkit by fahm-codes. 51 native Android tools live now, independent Font Style (Default, Pixelify, Silkscreen, Mono) & Colour Theme selectors, and 57 heavy WASM/media tools marked Upcoming (live on web).');
                     },
                   ),
                 ],

@@ -274,10 +274,10 @@ const kCanonThemes = <CanonThemeDef>[
   ),
   CanonThemeDef(
     id: 'pixel',
-    name: 'Pixel 8-Bit',
+    name: 'Retro LCD',
     light: CanonPalette(
       id: 'pixel',
-      name: 'Pixel 8-Bit',
+      name: 'Retro LCD',
       bg: Color(0xFFE7F0D6),
       card: Color(0xFFF3F8E9),
       fg: Color(0xFF1A2811),
@@ -293,11 +293,10 @@ const kCanonThemes = <CanonThemeDef>[
       warning: Color(0xFFA86400),
       success: Color(0xFF1E7B42),
       isDark: false,
-      fontFamily: 'PixelifySans',
     ),
     dark: CanonPalette(
       id: 'pixel',
-      name: 'Pixel 8-Bit',
+      name: 'Retro LCD',
       bg: Color(0xFF0D101B),
       card: Color(0xFF151A2B),
       fg: Color(0xFFEDF4FF),
@@ -313,7 +312,6 @@ const kCanonThemes = <CanonThemeDef>[
       warning: Color(0xFFFFB74D),
       success: Color(0xFF5CE08C),
       isDark: true,
-      fontFamily: 'PixelifySans',
     ),
   ),
   CanonThemeDef(
@@ -360,6 +358,32 @@ const kCanonThemes = <CanonThemeDef>[
   ),
 ];
 
+class CanonFontDef {
+  const CanonFontDef({
+    required this.id,
+    required this.name,
+    this.family,
+  });
+
+  final String id;
+  final String name;
+  final String? family;
+}
+
+const kCanonFonts = <CanonFontDef>[
+  CanonFontDef(id: 'default', name: 'Default', family: null),
+  CanonFontDef(id: 'pixelify', name: 'Pixelify', family: 'PixelifySans'),
+  CanonFontDef(id: 'silkscreen', name: 'Silkscreen', family: 'Silkscreen'),
+  CanonFontDef(id: 'mono', name: 'Mono', family: 'monospace'),
+];
+
+String? resolveCanonFontFamily(String fontId) {
+  for (final f in kCanonFonts) {
+    if (f.id == fontId) return f.family;
+  }
+  return null;
+}
+
 CanonPalette resolveCanonPalette(String themeId, bool isDark) {
   final def = kCanonThemes.firstWhere(
     (t) => t.id == themeId,
@@ -372,10 +396,12 @@ class CanonScope extends InheritedWidget {
   const CanonScope({
     super.key,
     required this.palette,
+    required this.fontId,
     required super.child,
   });
 
   final CanonPalette palette;
+  final String fontId;
 
   static CanonPalette of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<CanonScope>();
@@ -384,13 +410,16 @@ class CanonScope extends InheritedWidget {
 
   @override
   bool updateShouldNotify(CanonScope oldWidget) =>
-      oldWidget.palette.id != palette.id || oldWidget.palette.isDark != palette.isDark;
+      oldWidget.palette.id != palette.id ||
+      oldWidget.palette.isDark != palette.isDark ||
+      oldWidget.fontId != fontId;
 }
 
-ThemeData buildMaterialTheme(CanonPalette p) {
+ThemeData buildMaterialTheme(CanonPalette p, [String fontId = 'default']) {
+  final family = resolveCanonFontFamily(fontId) ?? p.fontFamily;
   return ThemeData(
     useMaterial3: true,
-    fontFamily: p.fontFamily,
+    fontFamily: family,
     brightness: p.isDark ? Brightness.dark : Brightness.light,
     scaffoldBackgroundColor: p.bg,
     colorScheme: ColorScheme(
