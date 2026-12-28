@@ -5,9 +5,9 @@ import { LinkTo } from '@ember/routing';
 	{{pageTitle "Android privacy"}}
 
 	<div class="dt-privacy-android">
-		<h1>delphitools for Android privacy policy</h1>
+		<h1>fahmtools for Android privacy policy</h1>
 		<p>
-			Like its web version, delphitools for Android does not
+			Like its web version, fahmtools for Android does not
 			collect any user data in any way.
 		</p>
 		<LinkTo @route="index" class="dt-btn">Back</LinkTo>

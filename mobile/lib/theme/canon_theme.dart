@@ -448,25 +448,25 @@ ThemeData buildMaterialTheme(CanonPalette p, [String fontId = 'default']) {
       elevation: 0,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.zero,
+        borderRadius: BorderRadius.circular(14),
         side: BorderSide(color: p.border),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: p.bg,
+      fillColor: p.card,
       isDense: true,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.zero,
+        borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide(color: p.borderStrong),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.zero,
+        borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide(color: p.borderStrong),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.zero,
+        borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide(color: p.primary, width: 2),
       ),
     ),
@@ -475,8 +475,8 @@ ThemeData buildMaterialTheme(CanonPalette p, [String fontId = 'default']) {
         backgroundColor: p.primary,
         foregroundColor: p.primaryFg,
         elevation: 0,
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
@@ -484,8 +484,8 @@ ThemeData buildMaterialTheme(CanonPalette p, [String fontId = 'default']) {
         foregroundColor: p.fg,
         backgroundColor: p.muted,
         side: BorderSide(color: p.borderStrong),
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 11),
       ),
     ),
   );

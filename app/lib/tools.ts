@@ -1324,29 +1324,29 @@ export const toolCategories: ToolCategory[] = [
 		tools: [
 			{
 				id: 'ios-app',
-				name: 'delphitools for iOS',
+				name: 'fahmtools Web (PWA)',
 				description:
-					'Built natively for iPhone and iPad. No accounts, no tracking, no compromises.',
-				icon: 'smartphone',
-				href: 'https://apps.apple.com/us/app/delphitools/id6761313703',
+					'Install fahmtools straight from your browser on iPhone, iPad, or desktop. 100% offline.',
+				icon: 'globe',
+				href: 'https://github.com/fahm-codes/fahmtools',
 				external: true,
 				magazine: true,
 			},
 			{
 				id: 'cli',
-				name: 'delphitools CLI',
+				name: 'fahmtools Source & Releases',
 				description:
-					'The same tools, in your shell. Entirely offline.',
+					'Full open-source repository and compiled Android APK releases.',
 				icon: 'square-terminal',
-				href: 'https://github.com/1612elphi/delphitools-cli',
+				href: 'https://github.com/fahm-codes/fahmtools/releases',
 				external: true,
 				magazine: true,
 			},
 			{
 				id: CANON_KIT_ID,
-				name: "Delphi's Canon UI Kit",
+				name: 'FahmTools UI Kit',
 				description:
-					'The components that make up delphitools',
+					'The components that make up fahmtools',
 				icon: 'component',
 				href: '/canon',
 				route: 'canon',
@@ -1355,7 +1355,7 @@ export const toolCategories: ToolCategory[] = [
 			{
 				id: 'all-apps',
 				name: 'All apps',
-				description: 'Every delphitools app',
+				description: 'Every fahmtools app',
 				icon: 'globe',
 				href: '/elsewhere',
 				route: 'elsewhere',
@@ -1364,7 +1364,7 @@ export const toolCategories: ToolCategory[] = [
 	},
 	{
 		id: 'experiments',
-		name: "Alien Delphi's Experiments",
+		name: 'Experimental Labs',
 		icon: 'flask-conical',
 		tools: [
 			{
@@ -1436,111 +1436,163 @@ export interface ElsewhereGroup {
 
 export const elsewhereGroups: ElsewhereGroup[] = [
 	{
+		name: 'FahmTools',
 		apps: [
 			{
-				tool: elsewhereTool('ios-app'),
-				version: '2.6',
-				image: 'ios',
-				platforms: 'iPhone & iPad. Swift, UIKit',
-				action: 'App Store',
-			},
-			{
 				tool: {
-					id: 'android-app',
-					name: 'delphitools for Android',
+					id: 'fahmtools-apk',
+					name: 'FahmTools APK',
 					description:
-						'Built with native technologies for Android, begrudgingly.',
+						'All 108 tools running offline natively on Android (Flutter). Zero tracking, zero accounts.',
 					icon: 'smartphone',
-					href: 'https://play.google.com/store/apps/details?id=com.delphi.delphitools',
+					href: 'https://github.com/fahm-codes/fahmtools/releases/latest',
 					external: true,
 				},
 				image: 'android',
-				platforms: 'Kotlin & Jetpack',
-				action: 'Google Play',
+				version: '2.0.0',
+				platforms: 'Android 7+ · Flutter',
+				action: 'Download APK',
 			},
-		],
-	},
-	{
-		apps: [
 			{
 				tool: {
-					id: 'substrata-ios',
-					name: 'Substrata for iOS',
+					id: 'fahmtools-web',
+					name: 'FahmTools Website & Source',
 					description:
-						'The delphitools image editor, for iPhone and iPad.',
-					icon: 'substrata',
-					href: 'https://apps.apple.com/us/app/substrata-image-editor/id6822955808',
+						'Full 100+ tool browser suite + Substrata, Errata & Schemata WASM studios.',
+					icon: 'globe',
+					href: 'https://github.com/fahm-codes/fahmtools',
 					external: true,
 				},
-				image: 'substrata',
-				version: '1.0',
-				platforms: 'iPhone & iPad. Swift, UIKit, SubstrataKit',
-				action: 'App Store',
+				platforms: 'Web · PWA · GitHub',
+				action: 'Open Repo',
 			},
 		],
 	},
 	{
+		name: 'Fahmusic',
 		apps: [
 			{
 				tool: {
-					...elsewhereTool('cli'),
-					name: 'delphitools CLI 1.0',
+					id: 'fahmusic-apk',
+					name: 'Fahmusic APK',
+					description:
+						'Offline-friendly music player & library companion for Android by FahmWorld.',
+					icon: 'smartphone',
+					href: 'https://github.com/fahm-codes/Fahmusic/releases/latest',
+					external: true,
 				},
-				version: '0.2.0',
-				platforms: 'Rust',
-				action: 'GitHub',
+				image: 'android',
+				platforms: 'Android · Release',
+				action: 'Download APK',
 			},
 			{
-				tool: elsewhereTool(CANON_KIT_ID),
-				version: '0.1.0',
-				platforms: 'Ember, Vue, Svelte, React. UIKit, AppKit. Jetpack Compose',
-				action: 'Docs',
+				tool: {
+					id: 'fahmusic-web',
+					name: 'Fahmusic Website & Source',
+					description:
+						'Fahmusic web app, docs & source repository.',
+					icon: 'globe',
+					href: 'https://github.com/fahm-codes/Fahmusic',
+					external: true,
+				},
+				platforms: 'Web · GitHub',
+				action: 'Open Repo',
 			},
 		],
 	},
 	{
-		name: 'Coming soon',
-		kits: [
-			'DelphiCore',
-			'DelphiCanon',
-			'DelphiMacros',
-			'SubstrataKit',
-			'TaxiwayCore',
-		],
+		name: 'FahmLLM',
 		apps: [
 			{
 				tool: {
-					id: 'mac-app',
-					name: 'delphitools for Mac',
+					id: 'fahmllm-apk',
+					name: 'FahmLLM APK',
 					description:
-						'All the tools, as well as some Mac exclusive goodies like Text Expansion, a Spotlight Replacement and Screenshotting.',
-					icon: 'panel-top',
-					href: '',
+						'Local & private AI assistant app for Android by FahmWorld.',
+					icon: 'smartphone',
+					href: 'https://github.com/fahm-codes/fahm-llm/releases/latest',
+					external: true,
 				},
-				image: 'mac',
-				platforms: 'Macintosh. Swift, AppKit',
+				image: 'android',
+				platforms: 'Android · Release',
+				action: 'Download APK',
 			},
 			{
 				tool: {
-					id: 'cli-2',
-					name: 'delphitools CLI 2.0',
+					id: 'fahmllm-web',
+					name: 'FahmLLM Website & Source',
 					description:
-						'The same tools, in the command line, with a beautiful and performant new look.',
-					icon: 'square-terminal',
-					href: '',
+						'FahmLLM web interface, docs & source repository.',
+					icon: 'globe',
+					href: 'https://github.com/fahm-codes/fahm-llm',
+					external: true,
 				},
-				platforms: 'Go',
+				platforms: 'Web · GitHub',
+				action: 'Open Repo',
+			},
+		],
+	},
+	{
+		name: 'FahmNotes',
+		apps: [
+			{
+				tool: {
+					id: 'fahmnotes-apk',
+					name: 'FahmNotes APK',
+					description:
+						'Fast, clean, privacy-first notes app for Android by FahmWorld.',
+					icon: 'smartphone',
+					href: 'https://github.com/fahm-codes/FahmNotes/releases/latest',
+					external: true,
+				},
+				image: 'android',
+				platforms: 'Android · Release',
+				action: 'Download APK',
 			},
 			{
 				tool: {
-					id: 'errata-ios',
-					name: 'Errata for iOS',
+					id: 'fahmnotes-web',
+					name: 'FahmNotes Website & Source',
 					description:
-						'The delphitools document editor, for iPhone and iPad.',
-					icon: 'errata',
-					href: '',
+						'FahmNotes web app, docs & source repository.',
+					icon: 'globe',
+					href: 'https://github.com/fahm-codes/FahmNotes',
+					external: true,
 				},
-				platforms: 'iPhone & iPad. Swift, UIKit',
+				platforms: 'Web · GitHub',
+				action: 'Open Repo',
+			},
+		],
+	},
+	{
+		name: 'JEMS',
+		apps: [
+			{
+				tool: {
+					id: 'jems-apk',
+					name: 'JEMS APK',
+					description:
+						'Android release & app downloads for JEMS by FahmWorld.',
+					icon: 'smartphone',
+					href: 'https://github.com/fahm-codes/JEMS/releases/latest',
+					external: true,
+				},
+				image: 'android',
+				platforms: 'Android · Release',
+				action: 'Download APK',
+			},
+			{
+				tool: {
+					id: 'jems-web',
+					name: 'JEMS Website & Source',
+					description:
+						'JEMS project repository, docs & updates.',
+					icon: 'globe',
+					href: 'https://github.com/fahm-codes/JEMS',
+					external: true,
+				},
+				platforms: 'Web · GitHub',
+				action: 'Open Repo',
 			},
 		],
 	},
@@ -1565,21 +1617,21 @@ export interface Suite {
 export const suites: Suite[] = [
 	{
 		id: 'substrata',
-		tagline: 'the delphitools image editor',
+		tagline: 'the fahmtools image editor',
 		kind: 'Image editor',
 		word: 'Edit images',
 		features: ['Layers', 'Masks', 'Crop', 'Text'],
 	},
 	{
 		id: 'errata',
-		tagline: 'the delphitools document editor',
+		tagline: 'the fahmtools document editor',
 		kind: 'Document editor',
 		word: 'Edit PDFs',
 		features: ['Redact', 'Forms', 'Sign', 'Impose'],
 	},
 	{
 		id: 'schemata',
-		tagline: 'the delphitools file converter',
+		tagline: 'the fahmtools file converter',
 		kind: 'File converter',
 		word: 'Convert files',
 		features: ['Images', 'Audio', 'Hex', 'Checksums'],

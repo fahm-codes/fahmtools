@@ -75,7 +75,7 @@ export default class ApplicationTemplate extends Component {
 			};
 		return (
 			PAGES[route] ?? {
-				title: 'delphitools',
+				title: 'fahmtools',
 				icon: 'layout-grid',
 			}
 		);
@@ -95,7 +95,7 @@ export default class ApplicationTemplate extends Component {
 	}
 
 	<template>
-		{{pageTitle "delphitools"}}
+		{{pageTitle "fahmtools"}}
 
 		{{#if this.isBare}}
 			{{outlet}}

@@ -15,8 +15,8 @@ interface Character {
 
 const CAST: Character[] = [
 	{
-		slug: 'delphi',
-		name: 'Delphi',
+		slug: 'fahm',
+		name: 'Fahm',
 		role: 'Designer',
 		given: 'Ruby Morgan',
 		pronouns: 'they/them',
@@ -24,7 +24,7 @@ const CAST: Character[] = [
 	},
 	{
 		slug: 'alien',
-		name: 'Alien Delphi',
+		name: 'Alien Fahm',
 		role: 'Nuisance',
 		given: null,
 		pronouns: 'they/them',

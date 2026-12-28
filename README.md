@@ -97,15 +97,17 @@ Full client-side catalog across 11 categories:
 
 ## Android App
 
-The native **Flutter** app lives in [`mobile/`](mobile/) and displays the **full 108-tool catalog across 12 categories** (defaulting to **FahmTools Coral** with a bundled offline **Pixel 8-Bit** font theme + Blueprint, Terracotta, Forest Paper, Risograph & Slate Mono):
+The native **Flutter** app lives in [`mobile/`](mobile/) and now has **all 108 / 108 tools live offline across all 12 categories** (with **4 font styles including Pixel** and **7 colour themes**):
 
-- **51 Live Native Tools**:
-  - *Dev Tools*: JSON Formatter, Regex Tester, Cron Builder, HTTP Status, UUID Generator, Meta Tag Generator, Request Builder, Tailwind Cheat Sheet
-  - *Colour*: Colour Converter, Contrast Checker, Palette Generator, Tailwind Shades, Gradient Generator, Harmony Generator, Colour Atlas, Colour Blindness Simulator, Palette Collection
-  - *Typography & Text*: Word Counter, Text Diff, PX to REM, Text Scratchpad, Line Height Calculator, Typography Calculator, Large Type, Unicode Inspector, Glyph Browser
-  - *Codes & Security*: QR Generator, Barcode Generator, Encoding & SHA/MD5 Hashes, Morse Code, NATO Phonetic, Braille Converter, Cipher Decoder, Password Generator, JWT Decoder, Certificate Decoder
-  - *Calculators & Media/Print/Nerd*: Base Converter, Scientific Calculator, Graph Calculator, Algebra Calculator, Expression Builder (LaTeX), Crop Factor, Time Calculator, Unit Converter, Paper Sizes, Timecode Calculator, Subtitle Converter, Placeholder SVG, SVG Optimiser, Recipe Table, IPA Transcription
-- **Upcoming on Android (57)**: Heavy WASM/ML suites & studios (`Substrata`, `Errata`, `Schemata`), Audio/Video encoders, AI Background Remover, PDF editor/imposer, and raster image tools (all **live now on web**).
+- **All 12 Categories Live (108 tools)**:
+  - *Suites (3)*: Substrata (Image Studio: brush, brightness, text overlay, export), Errata (PDF Studio: inspect, rotate, JPEG extract), Schemata (Universal File Suite: magic bytes, MD5/SHA-1/SHA-256, Hex/ASCII dump, Base64 export)
+  - *Social Media (4)*: Matte Generator, Seamless Scroll Generator, Social Media Cropper, Watermarker
+  - *Colour (11)*: Converter, Contrast Checker, Palette Generator/Extractor/Collection, Tailwind Shades, Atlas, Blindness Simulator, Gradient, Harmony, Pixel Picker
+  - *Images & Assets (19)*: Image Atlas, Artwork Enhancer, Background Remover (local colour-key), Base64 Encoder, Favicon Generator, Clipper, Compressor, Converter, De-skewer, Diff, Ditherer, Masker, Metadata Stripper, Paste Image, Placeholder Generator, Splitter, Stitcher, SVG Optimiser, Tracer
+  - *Audio & Video (17)*: Audio/Video Atlas, Extractor, Normaliser, Trimmer, Auto Subtitle, Subtitle Studio/Converter, Frame Extractor, Screen/Voice Recorder, Timecode Calculator, Video Compressor/Muter/to GIF, Waveform Generator
+  - *Typography & Text (13)*: Text Editor (Markdown + auto-save), Document Converter (MD/HTML/TXT/LaTeX), Font Explorer & Subsetter (SFNT), Word Counter, Text Diff, PX to REM, Scratchpad, Line Height & Typography Calcs, Large Type, Unicode Inspector, Glyph Browser
+  - *PDF & Print (11)*: Preflight, Images to PDF (pure-Dart PDF 1.4 writer), PDF to Images, Organiser, Rotate & Crop, Page Numbers, Compressor, Print Imposer, Zine Imposer, Riso Separator, Paper Sizes
+  - *Dev Tools (8)*, *Codes (7)*, *Security (4)*, *Calculators (8)*, *Turbo-nerd Stuff (3)* — all 100% live offline.
 
 ---
 

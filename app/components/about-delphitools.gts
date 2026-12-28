@@ -51,7 +51,7 @@ export const BUILT_WITH: { name: string; url?: string; route?: string }[] = [
 	},
 	{ name: 'Vite', url: 'https://vite.dev' },
 	{ name: 'Crayon', url: 'https://crayoncss.com' },
-	{ name: "Delphi's Canon UI Kit", route: 'canon' },
+	{ name: 'FahmTools UI Kit', route: 'canon' },
 	{ name: 'Lucide', url: 'https://lucide.dev' },
 ];
 
@@ -107,7 +107,7 @@ const AboutfahmtoolsBody: TOC<{ Element: HTMLDivElement }> = <template>
 						target="_blank"
 						rel="noopener noreferrer"
 					>
-						delphi<span
+						fahm<span
 							class="dt-sr-only"
 						>(opens in new tab)</span>
 					</a>
@@ -117,7 +117,7 @@ const AboutfahmtoolsBody: TOC<{ Element: HTMLDivElement }> = <template>
 				<h3>Source</h3>
 				<p>
 					<a
-						href="https://github.com/1612elphi/fahmtools"
+						href="https://github.com/fahm-codes/fahmtools"
 						target="_blank"
 						rel="noopener noreferrer"
 					>
@@ -215,7 +215,7 @@ const AboutfahmtoolsBody: TOC<{ Element: HTMLDivElement }> = <template>
 			<p class="dt-about-note">
 				Plus
 				<a
-					href="https://github.com/1612elphi/fahmtools"
+					href="https://github.com/fahm-codes/fahmtools"
 					target="_blank"
 					rel="noopener noreferrer"
 				>

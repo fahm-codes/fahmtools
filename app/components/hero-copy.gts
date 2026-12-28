@@ -37,7 +37,7 @@ const STACK = [
 	},
 	{
 		name: 'Canon',
-		route: withRoute("Delphi's Canon UI Kit"),
+		route: withRoute('FahmTools UI Kit'),
 		icon: CANON_ICON,
 		wide: false,
 	},
@@ -96,9 +96,7 @@ export default class HeroCopy extends Component {
 							<LinkTo
 								@route="elsewhere"
 								class="dt-hero-elsewhere"
-							>also available on other
-								platforms -
-								android out now!<Icon
+							>more FahmWorld apps — APK & web!<Icon
 									@name="globe"
 								/></LinkTo>
 						</p>
@@ -127,9 +125,9 @@ export default class HeroCopy extends Component {
 								<br />
 								Fully
 								<a
-									href="https://github.com/1612elphi/fahmtools"
+									href="https://github.com/fahm-codes/fahmtools"
 								>open source</a>,
-								0-BSD licensed
+								MIT licensed
 								for anyone.
 								<br />
 								Long live the
@@ -202,7 +200,7 @@ export default class HeroCopy extends Component {
 						<p class="dt-hero-flip-more">
 							Plus
 							<a
-								href="https://github.com/1612elphi/fahmtools"
+								href="https://github.com/fahm-codes/fahmtools"
 								target="_blank"
 								rel="noopener noreferrer"
 							>many more open source

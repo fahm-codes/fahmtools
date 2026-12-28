@@ -20,14 +20,14 @@ export default RouteTemplate(
 					<h1 class="dt-else-marquee">
 						<span
 							class="dt-sr-only"
-						>delphitools elsewhere</span>
+						>fahmtools elsewhere</span>
 						<span
 							class="dt-else-track"
 							aria-hidden="true"
 						>
 							{{#each RUN}}
 								<span
-								>delphitools
+								>fahmtools
 									elsewhere</span>
 								<Icon
 									@name="sparkle"

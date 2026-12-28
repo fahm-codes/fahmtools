@@ -14,6 +14,12 @@ import 'tools/extra_calc_nerd_tools.dart';
 import 'tools/extra_colour_tools.dart';
 import 'tools/extra_dev_text_tools.dart';
 import 'tools/extra_media_print_tools.dart';
+import 'tools/social_colour_sec_tools.dart';
+import 'tools/text_font_tools.dart';
+import 'tools/image_tools_a.dart';
+import 'tools/image_tools_b.dart';
+import 'tools/pdf_print_tools.dart';
+import 'tools/suite_tools.dart';
 import 'widgets/canon_motion.dart';
 import 'widgets/canon_widgets.dart';
 
@@ -298,6 +304,48 @@ class _FahmShellState extends State<FahmShell> {
       'video-atlas' => const VideoAtlasTool(),
       'audio-extractor' => const AudioExtractorTool(),
       'audio-normaliser' => const AudioNormaliserTool(),
+      'matte-genny' => const MatteGennyTool(),
+      'scroll-genny' => const ScrollGennyTool(),
+      'social-cropper' => const SocialCropperTool(),
+      'watermarker' => const WatermarkerTool(),
+      'palette-extractor' => const PaletteExtractorTool(),
+      'pixel-picker' => const PixelPickerTool(),
+      'file-encrypter' => const FileEncrypterTool(),
+      'shavian-transliterator' => const ShavianTransliteratorTool(),
+      'text-editor' => const TextEditorTool(),
+      'doc-converter' => const DocConverterTool(),
+      'font-explorer' => const FontExplorerTool(),
+      'font-subsetter' => const FontSubsetterTool(),
+      'image-atlas' => const ImageAtlasTool(),
+      'artwork-enhancer' => const ArtworkEnhancerTool(),
+      'favicon-genny' => const FaviconGennyTool(),
+      'image-clipper' => const ImageClipperTool(),
+      'image-ditherer' => const ImageDithererTool(),
+      'image-masker' => const ImageMaskerTool(),
+      'image-splitter' => const ImageSplitterTool(),
+      'image-stitcher' => const ImageStitcherTool(),
+      'base64-image-encoder' => const Base64ImageEncoderTool(),
+      'background-remover' => const BackgroundRemoverTool(),
+      'image-compressor' => const ImageCompressorTool(),
+      'image-converter' => const ImageConverterTool(),
+      'image-deskewer' => const ImageDeskewerTool(),
+      'image-diff' => const ImageDiffTool(),
+      'image-tracer' => const ImageTracerTool(),
+      'metadata-stripper' => const MetadataStripperTool(),
+      'paste-image' => const PasteImageTool(),
+      'pdf-preflight' => const PdfPreflightTool(),
+      'pdf-organiser' => const PdfOrganiserTool(),
+      'image-to-pdf' => const ImageToPdfTool(),
+      'pdf-to-images' => const PdfToImagesTool(),
+      'pdf-rotate-crop' => const PdfRotateCropTool(),
+      'pdf-page-numberer' => const PdfPageNumbererTool(),
+      'pdf-compressor' => const PdfCompressorTool(),
+      'imposer' => const ImposerTool(),
+      'zine-imposer' => const ZineImposerTool(),
+      'riso-separator' => const RisoSeparatorTool(),
+      'substrata' => const SubstrataSuiteTool(),
+      'errata' => const ErrataSuiteTool(),
+      'schemata' => const SchemataSuiteTool(),
       'audio-trimmer' => const AudioTrimmerTool(),
       'auto-subtitle' => const AutoSubtitleTool(),
       'frame-extractor' => const FrameExtractorTool(),
@@ -990,7 +1038,7 @@ class _FahmShellState extends State<FahmShell> {
                     title: const Text('About'),
                     onTap: () {
                       Navigator.of(context).pop();
-                      _openInfoDialog('About fahmtools', 'fahmtools v1.3.0 — full offline-first toolkit by fahm-codes. 66 native Android tools live now (all 17/17 Audio & Video tools powered by native Android MediaMuxer, MediaCodec, MediaProjection, Media3 Transformer, pure-Dart WAV DSP & GIF89a encoder), 4 independent Font Styles, 7 Colour Themes, full motion system, and 42 remaining tools marked Upcoming (live on web).');
+                      _openInfoDialog('About fahmtools', 'fahmtools v2.0.0 — full offline-first toolkit by fahm-codes. All 108 / 108 tools live natively on Android across all 12 categories, with 4 Font Styles (including Pixel) and 7 Colour Themes.');
                     },
                   ),
                 ],

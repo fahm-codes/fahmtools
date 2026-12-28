@@ -345,7 +345,7 @@ export default class Omnibox extends Component<OmniboxSignature> {
 					class="dt-hero-art"
 				/>
 			{{/unless}}
-			<h1 class="dt-sr-only">delphitools</h1>
+			<h1 class="dt-sr-only">fahmtools</h1>
 		</header>
 
 		<div class="dt-omni-zone">

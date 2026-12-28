@@ -523,21 +523,15 @@ export default class AppSidebar extends Component {
 									'pride-rule'
 								}}"
 						>
-							<img
-								src={{if
-									this.halloween
-									"/mascots/fahm.jpg"
-									"/mascots/fahm.jpg"
-								}}
-								width="64"
-								height="64"
-								alt=""
+							<span
+								role="img"
+								aria-label="fahmtools logo"
 								class="dt-brand-logo
 									{{if
 										this.pride
 										'pride-ring'
 									}}"
-							/>
+							></span>
 							<span
 								class="dt-brand-text"
 							>

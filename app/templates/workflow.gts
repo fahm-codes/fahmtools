@@ -25,7 +25,7 @@ const GLYPHS: Record<string, string[]> = {
 	H: ['10001', '10001', '10001', '11111', '10001', '10001', '10001'],
 	I: ['11111', '00100', '00100', '00100', '00100', '00100', '11111'],
 };
-const WORD = 'DELPHI';
+const WORD = 'FAHM';
 const BARCODE_WIDTH = WORD.length * 6 - 1;
 
 const BARS = [...WORD].flatMap((letter, k) => {
@@ -99,7 +99,7 @@ class WorkflowTemplate extends Component<Signature> {
 				<div class="dt-pass-main">
 					<p class="dt-pass-band">
 						<Icon @name="workflow" />
-						delphitools Workflow:
+						fahmtools Workflow:
 					</p>
 					<ol class="dt-pass-legs">
 						{{#each

@@ -10,7 +10,7 @@ import CanonDialog from 'delphicanon/components/canon-dialog';
 import Icon from 'delphitools-v2/components/icon';
 import './whats-new.css';
 
-const PILL_TEXT = 'welcome to delphitools 2.0!';
+const PILL_TEXT = 'welcome to fahmtools 2.0!';
 
 const EMBER_URL = 'https://emberjs.com';
 const CRAYON_URL = 'https://github.com/TeriyakiBomb/crayon';
@@ -91,7 +91,7 @@ export default class WhatsNew extends Component {
 				<h2
 					class="dt-sr-only"
 					id={{this.titleId}}
-				>delphitools 2.0</h2>
+				>fahmtools 2.0</h2>
 				<div class="dt-wn-slide">
 					{{#if (eq this.slide 0)}}
 						<img
@@ -104,7 +104,7 @@ export default class WhatsNew extends Component {
 						<p>
 							After half a year, I'd
 							like to welcome you to
-							delphitools 2.0, rebuilt
+							fahmtools 2.0, rebuilt
 							from the ground up using
 							<a
 								href={{EMBER_URL}}
@@ -174,7 +174,7 @@ export default class WhatsNew extends Component {
 							class="dt-wn-art"
 						/>
 						<p>
-							In addition, delphitools
+							In addition, fahmtools
 							now offers
 							<LinkTo
 								@route="workflows"
