@@ -1,6 +1,6 @@
-delphitools is built on the backs of many incredible open-source projects. It would not be possible without the tireless work of competent and kind-hearted maintainers and contributors. 
+FahmTools is built on the backs of many incredible open-source projects. It would not be possible without the tireless work of competent and kind-hearted maintainers and contributors. 
 
-delphitools uses the following open-source libraries, licensed under their respective licenses.
+FahmTools uses the following open-source libraries, licensed under their respective licenses.
 
 ## NPM components
 
