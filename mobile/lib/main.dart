@@ -11,6 +11,7 @@ import 'tools/extra_calc_nerd_tools.dart';
 import 'tools/extra_colour_tools.dart';
 import 'tools/extra_dev_text_tools.dart';
 import 'tools/extra_media_print_tools.dart';
+import 'widgets/canon_motion.dart';
 import 'widgets/canon_widgets.dart';
 
 void main() {
@@ -175,6 +176,9 @@ class _FahmShellState extends State<FahmShell> {
   String _search = '';
   String _drawerSearch = '';
   final _searchCtrl = TextEditingController();
+  double _shuffleTurns = 0;
+  double _luckyTurns = 0;
+  final Set<String> _collapsedCats = {};
 
   @override
   void dispose() {
@@ -292,7 +296,7 @@ class _FahmShellState extends State<FahmShell> {
   }
 
   void _openSettingsDialog() {
-    showDialog<void>(
+    showCanonDialog<void>(
       context: context,
       builder: (ctx) {
         return StatefulBuilder(builder: (ctx, setModal) {
@@ -434,7 +438,7 @@ class _FahmShellState extends State<FahmShell> {
 
   void _openInfoDialog(String title, String body) {
     final p = CanonScope.of(context);
-    showDialog<void>(
+    showCanonDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
         backgroundColor: p.card,
@@ -446,43 +450,44 @@ class _FahmShellState extends State<FahmShell> {
     );
   }
 
-  Widget _buildToolCard(ToolDef tool, {bool compact = false}) {
+  Widget _buildToolCard(ToolDef tool, {bool compact = false, bool highlighted = false}) {
     final p = CanonScope.of(context);
     final isStar = widget.starred.contains(tool.id);
-    return InkWell(
+    return CanonSheenCard(
       onTap: () => _openTool(tool.id),
-      child: Container(
-        padding: EdgeInsets.all(compact ? 10 : 12),
-        decoration: BoxDecoration(
-          color: tool.upcoming ? p.muted.withValues(alpha: 0.5) : p.card,
-          border: Border.all(color: p.border),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(tool.icon, size: 19, color: tool.upcoming ? p.mutedFg : p.primary),
-                const SizedBox(width: 6),
-                if (tool.upcoming)
-                  CanonBadge(text: 'Upcoming', tone: p.warning),
-                const Spacer(),
-                GestureDetector(
-                  onTap: () => widget.onToggleStar(tool.id),
-                  child: Icon(
-                    isStar ? Icons.star : Icons.star_border,
-                    size: 16,
-                    color: isStar ? const Color(0xFFC98A09) : p.mutedFg,
-                  ),
-                ),
-              ],
+      highlighted: highlighted && !tool.upcoming,
+      upcoming: tool.upcoming,
+      padding: EdgeInsets.all(compact ? 10 : 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(tool.icon, size: 19, color: tool.upcoming ? p.mutedFg : p.primary),
+              const SizedBox(width: 6),
+              if (tool.upcoming)
+                CanonBadge(text: 'Upcoming', tone: p.warning),
+              const Spacer(),
+              CanonStarButton(
+                starred: isStar,
+                onTap: () => widget.onToggleStar(tool.id),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            tool.name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w700,
+              color: highlighted && !tool.upcoming ? p.primary : p.fg,
             ),
-            const SizedBox(height: 6),
-            Text(tool.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
-            const SizedBox(height: 2),
-            Text(tool.desc, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: p.mutedFg)),
-          ],
-        ),
+          ),
+          const SizedBox(height: 2),
+          Text(tool.desc, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: p.mutedFg)),
+        ],
       ),
     );
   }
@@ -497,132 +502,221 @@ class _FahmShellState extends State<FahmShell> {
             t.desc.toLowerCase().contains(q) ||
             t.keywords.any((k) => k.contains(q))).toList();
     final heroAsset = widget.heroIdx == 0 ? 'assets/hero-2.jpg' : 'assets/hero-1.jpg';
+    final liveCount = kTools.where((t) => !t.upcoming).length;
+    final upCount = kTools.length - liveCount;
+    final fontName = kCanonFonts.firstWhere((f) => f.id == widget.fontId, orElse: () => kCanonFonts.first).name;
 
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // HERO
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 18, 16, 20),
-            child: Column(
-              children: [
-                if (widget.showHeroArt) ...[
-                  Stack(
-                    children: [
-                      Container(
-                        width: double.infinity,
-                        height: 170,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFFAF5E6),
-                          border: Border.all(color: p.borderStrong),
-                        ),
-                        child: Image.asset(heroAsset, fit: BoxFit.contain),
-                      ),
-                      Positioned(
-                        right: 8,
-                        bottom: 8,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                          color: p.primary,
-                          child: Text(
-                            'fahmtools',
-                            style: TextStyle(color: p.primaryFg, fontWeight: FontWeight.w700, fontStyle: FontStyle.italic, fontSize: 14),
+          // HERO with drifting blueprint grid (dt-hero-drift)
+          HeroDriftPattern(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 18, 16, 20),
+              child: Column(
+                children: [
+                  if (widget.showHeroArt) ...[
+                    Stack(
+                      children: [
+                        Container(
+                          width: double.infinity,
+                          height: 170,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFAF5E6),
+                            border: Border.all(color: p.borderStrong),
+                          ),
+                          child: AnimatedSwitcher(
+                            duration: CanonCurves.slow,
+                            switchInCurve: CanonCurves.ease,
+                            switchOutCurve: Curves.easeIn,
+                            transitionBuilder: (child, anim) => FadeTransition(
+                              opacity: anim,
+                              child: ScaleTransition(
+                                scale: Tween<double>(begin: 0.96, end: 1.0).animate(anim),
+                                child: child,
+                              ),
+                            ),
+                            child: Image.asset(
+                              heroAsset,
+                              key: ValueKey(heroAsset),
+                              fit: BoxFit.contain,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                        Positioned(
+                          right: 8,
+                          bottom: 8,
+                          child: CanonBeacon(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                              color: p.primary,
+                              child: Text(
+                                'fahmtools',
+                                style: TextStyle(color: p.primaryFg, fontWeight: FontWeight.w700, fontStyle: FontStyle.italic, fontSize: 14),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                  ],
+                  // Framed Omnibox
+                  Container(
+                    decoration: BoxDecoration(color: p.card, border: Border.all(color: p.primary, width: 2)),
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          child: Row(
+                            children: [
+                              Icon(Icons.search, color: p.primary, size: 20),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: TextField(
+                                  controller: _searchCtrl,
+                                  decoration: InputDecoration(
+                                    hintText: 'Search ${kTools.length} tools ($liveCount live + $upCount upcoming)...',
+                                    border: InputBorder.none,
+                                    enabledBorder: InputBorder.none,
+                                    focusedBorder: InputBorder.none,
+                                    fillColor: Colors.transparent,
+                                  ),
+                                  onChanged: (v) => setState(() => _search = v),
+                                ),
+                              ),
+                              if (_search.isNotEmpty)
+                                IconButton(
+                                  icon: const Icon(Icons.close, size: 18),
+                                  onPressed: () => setState(() {
+                                    _searchCtrl.clear();
+                                    _search = '';
+                                  }),
+                                ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          decoration: BoxDecoration(border: Border(top: BorderSide(color: p.border))),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: InkWell(
+                                  onTap: () {
+                                    setState(() => _shuffleTurns += 0.5);
+                                    widget.onShuffleHero();
+                                  },
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(vertical: 9),
+                                    color: p.muted,
+                                    alignment: Alignment.center,
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        AnimatedRotation(
+                                          turns: _shuffleTurns,
+                                          duration: CanonCurves.slow,
+                                          curve: CanonCurves.spring,
+                                          child: const Icon(Icons.shuffle, size: 14),
+                                        ),
+                                        const SizedBox(width: 5),
+                                        const Text('Shuffle Art', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Container(width: 1, height: 34, color: p.border),
+                              Expanded(
+                                child: InkWell(
+                                  onTap: () {
+                                    setState(() => _luckyTurns += 1.0);
+                                    _openTool(kTools[Random().nextInt(kTools.length)].id);
+                                  },
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(vertical: 9),
+                                    color: p.muted,
+                                    alignment: Alignment.center,
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        AnimatedRotation(
+                                          turns: _luckyTurns,
+                                          duration: CanonCurves.flip,
+                                          curve: CanonCurves.spring,
+                                          child: const Icon(Icons.casino_outlined, size: 14),
+                                        ),
+                                        const SizedBox(width: 5),
+                                        const Text("I'm Lucky", style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 12),
+                  // 3D Flip tagline card (dt-hero-flip)
+                  HeroFlipCard(
+                    front: Column(
+                      children: [
+                        const Text(
+                          'A collection of small, low-stakes tools.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'No logins, no paywalls, no data collection. Tap to flip ↻',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(fontSize: 12, color: p.mutedFg, height: 1.35),
+                        ),
+                      ],
+                    ),
+                    back: Column(
+                      children: [
+                        Text(
+                          '$liveCount LIVE · $upCount UPCOMING · 100% OFFLINE',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            fontFamily: 'monospace',
+                            color: p.primary,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Theme: ${p.name} · Font: $fontName · ${widget.isDark ? "Dark Ink" : "Light Paper"}',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(fontSize: 12, color: p.fgSecondary),
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
-                // Framed Omnibox
-                Container(
-                  decoration: BoxDecoration(color: p.card, border: Border.all(color: p.primary, width: 2)),
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                        child: Row(
-                          children: [
-                            Icon(Icons.search, color: p.primary, size: 20),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: TextField(
-                                controller: _searchCtrl,
-                                decoration: InputDecoration(
-                                  hintText: 'Search ${kTools.length} tools (51 live + 57 upcoming)...',
-                                  border: InputBorder.none,
-                                  enabledBorder: InputBorder.none,
-                                  focusedBorder: InputBorder.none,
-                                  fillColor: Colors.transparent,
-                                ),
-                                onChanged: (v) => setState(() => _search = v),
-                              ),
-                            ),
-                            if (_search.isNotEmpty)
-                              IconButton(
-                                icon: const Icon(Icons.close, size: 18),
-                                onPressed: () => setState(() {
-                                  _searchCtrl.clear();
-                                  _search = '';
-                                }),
-                              ),
-                          ],
-                        ),
-                      ),
-                      Container(
-                        decoration: BoxDecoration(border: Border(top: BorderSide(color: p.border))),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: InkWell(
-                                onTap: widget.onShuffleHero,
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(vertical: 9),
-                                  color: p.muted,
-                                  alignment: Alignment.center,
-                                  child: const Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [Icon(Icons.shuffle, size: 14), SizedBox(width: 5), Text('Shuffle Art', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13))],
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Container(width: 1, height: 34, color: p.border),
-                            Expanded(
-                              child: InkWell(
-                                onTap: () => _openTool(kTools[Random().nextInt(kTools.length)].id),
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(vertical: 9),
-                                  color: p.muted,
-                                  alignment: Alignment.center,
-                                  child: const Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [Icon(Icons.casino_outlined, size: 14), SizedBox(width: 5), Text("I'm Lucky", style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13))],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 14),
-                const Text(
-                  'A collection of small, low-stakes tools.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  'No logins, no paywalls, no data collection.\n100% offline inside Android.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 13, color: p.mutedFg, height: 1.4),
-                ),
-              ],
+              ),
             ),
+          ),
+
+          // Continuous suite marquee ribbon (dt-suite-marquee)
+          const SuiteMarqueeBand(
+            items: [
+              '51 Live Offline Tools',
+              'Zero Tracking',
+              '4 Font Styles',
+              '7 Colour Themes',
+              'Substrata',
+              'Errata',
+              'Schemata',
+              '108 Total Catalog',
+            ],
           ),
 
           if (q.isNotEmpty) ...[
@@ -638,22 +732,40 @@ class _FahmShellState extends State<FahmShell> {
             // Starred section
             if (widget.starred.isNotEmpty) ...[
               CanonSectionHead(title: 'Starred', icon: Icons.star, trailing: '${widget.starred.length}'),
-              _buildGrid(widget.starred.map(findTool).whereType<ToolDef>().toList()),
+              _buildGrid(widget.starred.map(findTool).whereType<ToolDef>().toList(), highlighted: true),
             ],
 
             // Greatest hits
             const CanonSectionHead(title: 'Greatest Hits', trailing: '3 picks'),
-            _buildGrid(kGreatestHits.map(findTool).whereType<ToolDef>().toList()),
+            _buildGrid(kGreatestHits.map(findTool).whereType<ToolDef>().toList(), highlighted: true),
 
-            // Categories
+            // Categories (collapsible with dt-hero-reveal chevron rotation)
             for (final cat in kCategories) ...[
               Builder(builder: (_) {
                 final list = kTools.where((t) => t.categoryId == cat.id).toList();
+                final isOpen = !_collapsedCats.contains(cat.id);
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    CanonSectionHead(title: cat.name, icon: cat.icon, trailing: '${list.length} tools'),
-                    _buildGrid(list),
+                    CanonSectionHead(
+                      title: cat.name,
+                      icon: cat.icon,
+                      trailing: '${list.length} tools',
+                      expanded: isOpen,
+                      onToggle: () => setState(() {
+                        if (isOpen) {
+                          _collapsedCats.add(cat.id);
+                        } else {
+                          _collapsedCats.remove(cat.id);
+                        }
+                      }),
+                    ),
+                    AnimatedSize(
+                      duration: CanonCurves.base,
+                      curve: CanonCurves.ease,
+                      alignment: Alignment.topCenter,
+                      child: isOpen ? _buildGrid(list) : const SizedBox.shrink(),
+                    ),
                   ],
                 );
               }),
@@ -665,7 +777,7 @@ class _FahmShellState extends State<FahmShell> {
     );
   }
 
-  Widget _buildGrid(List<ToolDef> items) {
+  Widget _buildGrid(List<ToolDef> items, {bool highlighted = false}) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final cols = constraints.maxWidth >= 900 ? 4 : (constraints.maxWidth >= 600 ? 3 : 2);
@@ -678,7 +790,7 @@ class _FahmShellState extends State<FahmShell> {
             crossAxisCount: cols,
             mainAxisExtent: 122,
           ),
-          itemBuilder: (_, i) => _buildToolCard(items[i]),
+          itemBuilder: (_, i) => _buildToolCard(items[i], highlighted: highlighted),
         );
       },
     );
@@ -751,7 +863,7 @@ class _FahmShellState extends State<FahmShell> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('fahmtools', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, fontStyle: FontStyle.italic, color: p.fg)),
-                          Text('indie tools · v1.2.1', style: TextStyle(fontFamily: 'monospace', fontSize: 11, color: p.mutedFg)),
+                          Text('indie tools · v1.2.2', style: TextStyle(fontFamily: 'monospace', fontSize: 11, color: p.mutedFg)),
                         ],
                       ),
                     ),
@@ -861,7 +973,7 @@ class _FahmShellState extends State<FahmShell> {
                     title: const Text('About'),
                     onTap: () {
                       Navigator.of(context).pop();
-                      _openInfoDialog('About fahmtools', 'fahmtools v1.2.1 — full offline-first toolkit by fahm-codes. 51 native Android tools live now, independent Font Style (Default, Pixelify, Silkscreen, Mono) & Colour Theme selectors, and 57 heavy WASM/media tools marked Upcoming (live on web).');
+                      _openInfoDialog('About fahmtools', 'fahmtools v1.2.2 — full offline-first toolkit by fahm-codes. 51 native Android tools live now, independent Font Style & Colour Theme selectors, full motion system (drifting hero grid, 3D flip card, marquee ribbon, sheen cards, spring stars, collapsible categories, staggered entrances), and 57 heavy WASM/media tools marked Upcoming (live on web).');
                     },
                   ),
                 ],
@@ -880,6 +992,10 @@ class _FahmShellState extends State<FahmShell> {
     final title = _route == AppRouteKind.home
         ? 'fahmtools'
         : (_route == AppRouteKind.workflows ? 'Workflows' : (currentTool?.name ?? 'Tool'));
+    final bodyKey = ValueKey('${_route.name}:${_toolId ?? ''}');
+    final bodyWidget = _route == AppRouteKind.home
+        ? _buildHome()
+        : (_route == AppRouteKind.workflows ? _buildWorkflows() : _buildToolBody(_toolId!));
 
     return Scaffold(
       backgroundColor: p.bg,
@@ -907,13 +1023,10 @@ class _FahmShellState extends State<FahmShell> {
         ),
         actions: [
           if (currentTool != null)
-            IconButton(
-              tooltip: 'Star tool',
-              icon: Icon(
-                widget.starred.contains(currentTool.id) ? Icons.star : Icons.star_border,
-                color: widget.starred.contains(currentTool.id) ? const Color(0xFFC98A09) : p.fg,
-              ),
-              onPressed: () => widget.onToggleStar(currentTool.id),
+            CanonStarButton(
+              starred: widget.starred.contains(currentTool.id),
+              onTap: () => widget.onToggleStar(currentTool.id),
+              size: 22,
             ),
           IconButton(
             tooltip: 'Settings',
@@ -927,9 +1040,22 @@ class _FahmShellState extends State<FahmShell> {
           ),
         ],
       ),
-      body: _route == AppRouteKind.home
-          ? _buildHome()
-          : (_route == AppRouteKind.workflows ? _buildWorkflows() : _buildToolBody(_toolId!)),
+      body: AnimatedSwitcher(
+        duration: CanonCurves.base,
+        switchInCurve: CanonCurves.ease,
+        switchOutCurve: Curves.easeIn,
+        transitionBuilder: (child, anim) => FadeTransition(
+          opacity: anim,
+          child: SlideTransition(
+            position: Tween<Offset>(
+              begin: const Offset(0, 0.025),
+              end: Offset.zero,
+            ).animate(anim),
+            child: child,
+          ),
+        ),
+        child: KeyedSubtree(key: bodyKey, child: bodyWidget),
+      ),
     );
   }
 }

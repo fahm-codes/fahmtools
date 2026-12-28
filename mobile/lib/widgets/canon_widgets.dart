@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../theme/canon_theme.dart';
 import '../utils/helpers.dart';
+import 'canon_motion.dart';
 
 class CanonSectionHead extends StatelessWidget {
   const CanonSectionHead({
@@ -8,16 +9,20 @@ class CanonSectionHead extends StatelessWidget {
     required this.title,
     this.trailing,
     this.icon,
+    this.expanded,
+    this.onToggle,
   });
 
   final String title;
   final String? trailing;
   final IconData? icon;
+  final bool? expanded;
+  final VoidCallback? onToggle;
 
   @override
   Widget build(BuildContext context) {
     final p = CanonScope.of(context);
-    return Container(
+    final row = Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
@@ -52,9 +57,20 @@ class CanonSectionHead extends StatelessWidget {
                 color: p.mutedFg,
               ),
             ),
+          if (expanded != null && onToggle != null) ...[
+            const SizedBox(width: 6),
+            AnimatedRotation(
+              turns: expanded! ? 0.25 : 0.0,
+              duration: CanonCurves.fast,
+              curve: Curves.easeOut,
+              child: Icon(Icons.chevron_right, size: 16, color: p.primary),
+            ),
+          ],
         ],
       ),
     );
+    if (onToggle == null) return row;
+    return InkWell(onTap: onToggle, child: row);
   }
 }
 
@@ -136,19 +152,25 @@ class CanonSegmented<T> extends StatelessWidget {
             Expanded(
               child: InkWell(
                 onTap: () => onChanged(options[i].$1),
-                child: Container(
+                child: AnimatedContainer(
+                  duration: CanonCurves.fast,
+                  curve: CanonCurves.ease,
                   height: 34,
                   alignment: Alignment.center,
                   color: selected == options[i].$1 ? p.primary : p.card,
                   padding: const EdgeInsets.symmetric(horizontal: 6),
-                  child: Text(
-                    options[i].$2,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  child: AnimatedDefaultTextStyle(
+                    duration: CanonCurves.fast,
+                    curve: CanonCurves.ease,
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
                       color: selected == options[i].$1 ? p.primaryFg : p.fg,
+                    ),
+                    child: Text(
+                      options[i].$2,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
                 ),
@@ -387,7 +409,11 @@ class CanonToolScroll extends StatelessWidget {
             children: [
               for (var i = 0; i < children.length; i++) ...[
                 if (i > 0) const SizedBox(height: 12),
-                children[i],
+                CanonStaggerIn(
+                  delay: Duration(milliseconds: (i * 40).clamp(0, 240)),
+                  offsetY: 10,
+                  child: children[i],
+                ),
               ],
               const SizedBox(height: 24),
             ],
