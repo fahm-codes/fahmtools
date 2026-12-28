@@ -266,6 +266,93 @@ html.dark[data-theme="revachol"] {
 	--canon-accent-tertiary: #5fb4f8;
 }
 
+html[data-theme="fahm"] {
+	--canon-background: #faf6f1;
+	--canon-card: #fffcf8;
+	--canon-foreground: #1a2230;
+	--canon-muted-foreground: #5d6673;
+	--canon-muted: #f0eae1;
+	--canon-border: #dfd5c8;
+	--canon-primary: #df5a2b;
+	--canon-primary-foreground: #fffcf8;
+	--canon-accent-bg: #f7e2d4;
+	--canon-secondary-foreground: #2b374c;
+	--canon-destructive: #c62828;
+	--canon-accent-secondary: #1b5288;
+	--canon-accent-tertiary: #1e7b42;
+}
+
+html.dark[data-theme="fahm"] {
+	--canon-background: #0f141d;
+	--canon-card: #161d29;
+	--canon-foreground: #f2ece6;
+	--canon-muted-foreground: #939dac;
+	--canon-muted: #1d2534;
+	--canon-border: #263042;
+	--canon-primary: #f48252;
+	--canon-primary-foreground: #14110f;
+	--canon-accent-bg: #2d2322;
+	--canon-secondary-foreground: #d5dce6;
+	--canon-destructive: #ef6b73;
+	--canon-accent-secondary: #72b6ec;
+	--canon-accent-tertiary: #64c87e;
+}
+
+html[data-theme="pixel"] {
+	--canon-background: #e7f0d6;
+	--canon-card: #f3f8e9;
+	--canon-foreground: #1a2811;
+	--canon-muted-foreground: #4f663c;
+	--canon-muted: #d5e3bf;
+	--canon-border: #8ea773;
+	--canon-primary: #2b5f24;
+	--canon-primary-foreground: #f3f8e9;
+	--canon-accent-bg: #c6d9a8;
+	--canon-secondary-foreground: #2d451d;
+	--canon-destructive: #b3261e;
+	--canon-accent-secondary: #a86400;
+	--canon-accent-tertiary: #1e7b42;
+	--font-family-sans: "PixelifySans", "Silkscreen", monospace;
+	--canon-font-sans: "PixelifySans", "Silkscreen", monospace;
+	--canon-mono-font: "Silkscreen", "PixelifySans", monospace;
+}
+
+html.dark[data-theme="pixel"] {
+	--canon-background: #0d101b;
+	--canon-card: #151a2b;
+	--canon-foreground: #edf4ff;
+	--canon-muted-foreground: #8295bf;
+	--canon-muted: #1d243b;
+	--canon-border: #303e63;
+	--canon-primary: #f5b700;
+	--canon-primary-foreground: #0d101b;
+	--canon-accent-bg: #283252;
+	--canon-secondary-foreground: #b8c9ea;
+	--canon-destructive: #ff6b6b;
+	--canon-accent-secondary: #ffb74d;
+	--canon-accent-tertiary: #5ce08c;
+	--font-family-sans: "PixelifySans", "Silkscreen", monospace;
+	--canon-font-sans: "PixelifySans", "Silkscreen", monospace;
+	--canon-mono-font: "Silkscreen", "PixelifySans", monospace;
+}
+
+html[data-theme="pixel"] body,
+html[data-theme="pixel"] button,
+html[data-theme="pixel"] input,
+html[data-theme="pixel"] select,
+html[data-theme="pixel"] textarea {
+	font-family: "PixelifySans", "Silkscreen", monospace !important;
+	letter-spacing: 0.02em;
+}
+
+html[data-theme="pixel"] h1,
+html[data-theme="pixel"] h2,
+html[data-theme="pixel"] h3,
+html[data-theme="pixel"] .dt-brand-name {
+	font-family: "Silkscreen", "PixelifySans", monospace !important;
+	letter-spacing: -0.02em;
+}
+
 html[data-theme="blueprint"] {
 	--canon-background: #f5f0e0;
 	--canon-card: #faf4e2;

@@ -110,6 +110,30 @@ export const THEMES = [
 		},
 	},
 	{
+		id: 'fahm',
+		name: 'FahmTools',
+		swatch: {
+			background: { light: '#faf6f1', dark: '#0f141d' },
+			foreground: { light: '#1a2230', dark: '#f2ece6' },
+			mutedForeground: { light: '#5d6673', dark: '#939dac' },
+			card: { light: '#fffcf8', dark: '#161d29' },
+			border: { light: '#dfd5c8', dark: '#263042' },
+			primary: { light: '#df5a2b', dark: '#f48252' },
+		},
+	},
+	{
+		id: 'pixel',
+		name: 'Pixel 8-Bit',
+		swatch: {
+			background: { light: '#e7f0d6', dark: '#0d101b' },
+			foreground: { light: '#1a2811', dark: '#edf4ff' },
+			mutedForeground: { light: '#4f663c', dark: '#8295bf' },
+			card: { light: '#f3f8e9', dark: '#151a2b' },
+			border: { light: '#8ea773', dark: '#303e63' },
+			primary: { light: '#2b5f24', dark: '#f5b700' },
+		},
+	},
+	{
 		id: 'blueprint',
 		name: 'Blueprint',
 		swatch: {

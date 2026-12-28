@@ -7,6 +7,10 @@ import 'tools/calc_tools.dart';
 import 'tools/code_sec_tools.dart';
 import 'tools/colour_text_tools.dart';
 import 'tools/dev_tools.dart';
+import 'tools/extra_calc_nerd_tools.dart';
+import 'tools/extra_colour_tools.dart';
+import 'tools/extra_dev_text_tools.dart';
+import 'tools/extra_media_print_tools.dart';
 import 'widgets/canon_widgets.dart';
 
 void main() {
@@ -24,7 +28,7 @@ class FahmToolsApp extends StatefulWidget {
 }
 
 class _FahmToolsAppState extends State<FahmToolsApp> {
-  String _themeId = 'blueprint';
+  String _themeId = 'fahm';
   bool _isDark = false;
   bool _showHeroArt = true;
   int _heroIdx = 0;
@@ -45,7 +49,7 @@ class _FahmToolsAppState extends State<FahmToolsApp> {
       setState(() {
         _storageOn = enabled;
         if (enabled) {
-          _themeId = prefs.getString('ft_theme') ?? 'blueprint';
+          _themeId = prefs.getString('ft_theme') ?? 'fahm';
           _isDark = prefs.getBool('ft_dark') ?? false;
           _showHeroArt = prefs.getBool('ft_hero') ?? true;
           _starred = prefs.getStringList('ft_starred') ?? [];
@@ -245,6 +249,31 @@ class _FahmShellState extends State<FahmShell> {
       'unit-converter' => const UnitConverterTool(),
       'braille-converter' => const BrailleConverterTool(),
       'cipher-decoder' => const CipherDecoderTool(),
+      'gradient-genny' => const GradientGennyTool(),
+      'harmony-genny' => const HarmonyGennyTool(),
+      'colour-atlas' => const ColourAtlasTool(),
+      'colorblind-sim' => const ColorblindSimTool(),
+      'palette-collection' => const PaletteCollectionTool(),
+      'meta-tag-genny' => const MetaTagGennyTool(),
+      'request-builder' => const RequestBuilderTool(),
+      'tailwind-cheatsheet' => const TailwindCheatsheetTool(),
+      'line-height-calc' => const LineHeightCalcTool(),
+      'typo-calc' => const TypoCalcTool(),
+      'large-type' => const LargeTypeTool(),
+      'unicode-inspector' => const UnicodeInspectorTool(),
+      'glyph-browser' => const GlyphBrowserTool(),
+      'paper-sizes' => const PaperSizesTool(),
+      'timecode-calc' => const TimecodeCalcTool(),
+      'subtitle-converter' => const SubtitleConverterTool(),
+      'placeholder-genny' => const PlaceholderGennyTool(),
+      'svg-optimiser' => const SvgOptimiserTool(),
+      'cert-decoder' => const CertDecoderTool(),
+      'graph-calc' => const GraphCalcTool(),
+      'algebra-calc' => const AlgebraCalcTool(),
+      'expression-builder' => const ExpressionBuilderTool(),
+      'crop-factor' => const CropFactorTool(),
+      'recipe-table' => const RecipeTableTool(),
+      'ipa-transcriber' => const IpaTranscriberTool(),
       _ => const Center(child: Text('Tool not found')),
     };
   }
@@ -466,7 +495,7 @@ class _FahmShellState extends State<FahmShell> {
                               child: TextField(
                                 controller: _searchCtrl,
                                 decoration: InputDecoration(
-                                  hintText: 'Search all ${kTools.length} tools (26 live + upcoming)...',
+                                  hintText: 'Search ${kTools.length} tools (51 live + 57 upcoming)...',
                                   border: InputBorder.none,
                                   enabledBorder: InputBorder.none,
                                   focusedBorder: InputBorder.none,
@@ -667,7 +696,7 @@ class _FahmShellState extends State<FahmShell> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('fahmtools', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, fontStyle: FontStyle.italic, color: p.fg)),
-                          Text('indie tools · v1.1.1', style: TextStyle(fontFamily: 'monospace', fontSize: 11, color: p.mutedFg)),
+                          Text('indie tools · v1.2.0', style: TextStyle(fontFamily: 'monospace', fontSize: 11, color: p.mutedFg)),
                         ],
                       ),
                     ),
@@ -777,7 +806,7 @@ class _FahmShellState extends State<FahmShell> {
                     title: const Text('About'),
                     onTap: () {
                       Navigator.of(context).pop();
-                      _openInfoDialog('About fahmtools', 'fahmtools v1.1.1 — full offline-first toolkit by fahm-codes. 26 native Android tools live now, plus the complete catalog marked Upcoming (already live on web).');
+                      _openInfoDialog('About fahmtools', 'fahmtools v1.2.0 — full offline-first toolkit by fahm-codes. 51 native Android tools live now (plus Pixel 8-Bit font theme), and the remaining 57 heavy WASM/media tools marked Upcoming (live on web).');
                     },
                   ),
                 ],

@@ -97,10 +97,15 @@ Full client-side catalog across 11 categories:
 
 ## Android App
 
-The native **Flutter** app lives in [`mobile/`](mobile/) and displays the **full catalog across 12 categories** (defaulting to **Blueprint** with 5 selectable themes):
+The native **Flutter** app lives in [`mobile/`](mobile/) and displays the **full 108-tool catalog across 12 categories** (defaulting to **FahmTools Coral** with a bundled offline **Pixel 8-Bit** font theme + Blueprint, Terracotta, Forest Paper, Risograph & Slate Mono):
 
-- **26 Live Native Tools**: JSON Formatter, Regex Tester, Cron Builder, HTTP Status, UUID Generator, QR Generator, Barcode Generator, Encoding & SHA/MD5 Hashes, Morse Code, NATO Phonetic, Braille Converter, Cipher Decoder, Colour Converter, Contrast Checker, Palette Generator, Tailwind Shades, Word Counter, Text Diff, PX to REM, Text Scratchpad, Password Generator, JWT Decoder, Base Converter, Scientific Calculator, Time Calculator, Unit Converter.
-- **Upcoming on Android**: All remaining Suites, Audio & Video, PDF & Print, Images & Assets, Social Media, and extra tools are listed clearly with an **Upcoming** badge (available now on web).
+- **51 Live Native Tools**:
+  - *Dev Tools*: JSON Formatter, Regex Tester, Cron Builder, HTTP Status, UUID Generator, Meta Tag Generator, Request Builder, Tailwind Cheat Sheet
+  - *Colour*: Colour Converter, Contrast Checker, Palette Generator, Tailwind Shades, Gradient Generator, Harmony Generator, Colour Atlas, Colour Blindness Simulator, Palette Collection
+  - *Typography & Text*: Word Counter, Text Diff, PX to REM, Text Scratchpad, Line Height Calculator, Typography Calculator, Large Type, Unicode Inspector, Glyph Browser
+  - *Codes & Security*: QR Generator, Barcode Generator, Encoding & SHA/MD5 Hashes, Morse Code, NATO Phonetic, Braille Converter, Cipher Decoder, Password Generator, JWT Decoder, Certificate Decoder
+  - *Calculators & Media/Print/Nerd*: Base Converter, Scientific Calculator, Graph Calculator, Algebra Calculator, Expression Builder (LaTeX), Crop Factor, Time Calculator, Unit Converter, Paper Sizes, Timecode Calculator, Subtitle Converter, Placeholder SVG, SVG Optimiser, Recipe Table, IPA Transcription
+- **Upcoming on Android (57)**: Heavy WASM/ML suites & studios (`Substrata`, `Errata`, `Schemata`), Audio/Video encoders, AI Background Remover, PDF editor/imposer, and raster image tools (all **live now on web**).
 
 ---
 

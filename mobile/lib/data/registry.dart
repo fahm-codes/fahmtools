@@ -60,11 +60,11 @@ const kTools = <ToolDef>[
   ToolDef(id: 'contrast-checker', name: 'Contrast Checker', desc: 'WCAG 2.1 AA/AAA luminance ratio', categoryId: 'colour', icon: Icons.contrast, keywords: ['a11y', 'accessibility']),
   ToolDef(id: 'palette-generator', name: 'Palette Generator', desc: 'Lockable 5-colour palettes & CSS vars', categoryId: 'colour', icon: Icons.style_outlined, keywords: ['scheme', 'random']),
   ToolDef(id: 'tailwind-shades', name: 'Tailwind Shades', desc: 'Generate 50–950 tint & shade scales', categoryId: 'colour', icon: Icons.tune, keywords: ['scale', 'tokens']),
-  ToolDef(id: 'colour-atlas', name: 'Colour Atlas', desc: 'Everything about one colour, on one page', categoryId: 'colour', icon: Icons.palette_outlined, upcoming: true),
-  ToolDef(id: 'colorblind-sim', name: 'Colour Blindness Simulator', desc: 'Simulate how colours appear to colour blind users', categoryId: 'colour', icon: Icons.visibility_outlined, upcoming: true),
-  ToolDef(id: 'gradient-genny', name: 'Gradient Generator', desc: 'Create linear, corner & freeform gradients', categoryId: 'colour', icon: Icons.gradient, upcoming: true),
-  ToolDef(id: 'harmony-genny', name: 'Harmony Generator', desc: 'Generate colour harmonies', categoryId: 'colour', icon: Icons.color_lens_outlined, upcoming: true),
-  ToolDef(id: 'palette-collection', name: 'Palette Collection', desc: 'Browse curated colour palettes', categoryId: 'colour', icon: Icons.collections_outlined, upcoming: true),
+  ToolDef(id: 'colour-atlas', name: 'Colour Atlas', desc: 'Everything about one colour, on one page', categoryId: 'colour', icon: Icons.palette_outlined),
+  ToolDef(id: 'colorblind-sim', name: 'Colour Blindness Simulator', desc: 'Simulate how colours appear to colour blind users', categoryId: 'colour', icon: Icons.visibility_outlined),
+  ToolDef(id: 'gradient-genny', name: 'Gradient Generator', desc: 'Create linear, corner & freeform gradients', categoryId: 'colour', icon: Icons.gradient),
+  ToolDef(id: 'harmony-genny', name: 'Harmony Generator', desc: 'Generate colour harmonies', categoryId: 'colour', icon: Icons.color_lens_outlined),
+  ToolDef(id: 'palette-collection', name: 'Palette Collection', desc: 'Browse curated colour palettes', categoryId: 'colour', icon: Icons.collections_outlined),
   ToolDef(id: 'palette-extractor', name: 'Palette Extractor', desc: 'Extract colour palettes from images', categoryId: 'colour', icon: Icons.image_search_outlined, upcoming: true),
   ToolDef(id: 'pixel-picker', name: 'Pixel Picker', desc: 'Sample colours from any image with zoom loupe', categoryId: 'colour', icon: Icons.gps_fixed, upcoming: true),
 
@@ -85,8 +85,8 @@ const kTools = <ToolDef>[
   ToolDef(id: 'image-tracer', name: 'Image Tracer', desc: 'Trace raster images to SVG vectors', categoryId: 'images', icon: Icons.polyline_outlined, upcoming: true),
   ToolDef(id: 'metadata-stripper', name: 'Metadata Stripper', desc: 'Strip EXIF and GPS metadata from images', categoryId: 'images', icon: Icons.security_outlined, upcoming: true),
   ToolDef(id: 'paste-image', name: 'Paste Image', desc: 'Paste and save an image from clipboard', categoryId: 'images', icon: Icons.content_paste, upcoming: true),
-  ToolDef(id: 'placeholder-genny', name: 'Placeholder Generator', desc: 'Generate placeholder images', categoryId: 'images', icon: Icons.crop_original, upcoming: true),
-  ToolDef(id: 'svg-optimiser', name: 'SVG Optimiser', desc: 'Optimise and minify SVG files', categoryId: 'images', icon: Icons.cleaning_services_outlined, upcoming: true),
+  ToolDef(id: 'placeholder-genny', name: 'Placeholder Generator', desc: 'Generate placeholder images', categoryId: 'images', icon: Icons.crop_original),
+  ToolDef(id: 'svg-optimiser', name: 'SVG Optimiser', desc: 'Optimise and minify SVG files', categoryId: 'images', icon: Icons.cleaning_services_outlined),
   ToolDef(id: 'base64-image-encoder', name: 'Base64 Image Encoder', desc: 'Convert images to Base64 strings', categoryId: 'images', icon: Icons.data_array, upcoming: true),
 
   // Audio & Video (17)
@@ -98,9 +98,9 @@ const kTools = <ToolDef>[
   ToolDef(id: 'auto-subtitle', name: 'Auto Subtitle', desc: 'Transcribe audio and video to subtitles', categoryId: 'av', icon: Icons.subtitles_outlined, upcoming: true),
   ToolDef(id: 'frame-extractor', name: 'Frame Extractor', desc: 'Grab stills and contact sheets from video', categoryId: 'av', icon: Icons.burst_mode_outlined, upcoming: true),
   ToolDef(id: 'screen-recorder', name: 'Screen Recorder', desc: 'Record screen with optional audio', categoryId: 'av', icon: Icons.screen_share_outlined, upcoming: true),
-  ToolDef(id: 'subtitle-converter', name: 'Subtitle Converter', desc: 'Convert, shift and rescale SRT and VTT', categoryId: 'av', icon: Icons.closed_caption_outlined, upcoming: true),
+  ToolDef(id: 'subtitle-converter', name: 'Subtitle Converter', desc: 'Convert, shift and rescale SRT and VTT', categoryId: 'av', icon: Icons.closed_caption_outlined),
   ToolDef(id: 'subtitle-studio', name: 'Subtitle Studio', desc: 'Burn subtitles into video', categoryId: 'av', icon: Icons.subtitles, upcoming: true),
-  ToolDef(id: 'timecode-calc', name: 'Timecode Calculator', desc: 'Add & subtract timecodes, drop-frame aware', categoryId: 'av', icon: Icons.timer_outlined, upcoming: true),
+  ToolDef(id: 'timecode-calc', name: 'Timecode Calculator', desc: 'Add & subtract timecodes, drop-frame aware', categoryId: 'av', icon: Icons.timer_outlined),
   ToolDef(id: 'video-compressor', name: 'Video Compressor', desc: 'Shrink video to fit within a size limit', categoryId: 'av', icon: Icons.video_settings_outlined, upcoming: true),
   ToolDef(id: 'video-muter', name: 'Video Muter', desc: 'Strip the audio from a video', categoryId: 'av', icon: Icons.volume_off_outlined, upcoming: true),
   ToolDef(id: 'video-to-gif', name: 'Video to GIF', desc: 'Turn video clips into looping GIFs', categoryId: 'av', icon: Icons.gif_box_outlined, upcoming: true),
@@ -116,12 +116,12 @@ const kTools = <ToolDef>[
   ToolDef(id: 'doc-converter', name: 'Document Converter', desc: 'Convert between Markdown, HTML, Word, LaTeX & EPUB', categoryId: 'text', icon: Icons.article_outlined, upcoming: true),
   ToolDef(id: 'text-editor', name: 'Text Editor', desc: 'Distraction-free Markdown writer', categoryId: 'text', icon: Icons.subject, upcoming: true),
   ToolDef(id: 'font-explorer', name: 'Font File Explorer', desc: 'Explore font file contents & tables', categoryId: 'text', icon: Icons.font_download_outlined, upcoming: true),
-  ToolDef(id: 'glyph-browser', name: 'Glyph Browser', desc: 'Browse unicode glyphs', categoryId: 'text', icon: Icons.abc, upcoming: true),
+  ToolDef(id: 'glyph-browser', name: 'Glyph Browser', desc: 'Browse unicode glyphs', categoryId: 'text', icon: Icons.abc),
   ToolDef(id: 'font-subsetter', name: 'Font Subsetter', desc: 'Subset fonts to only characters you need', categoryId: 'text', icon: Icons.text_format, upcoming: true),
-  ToolDef(id: 'unicode-inspector', name: 'Unicode Inspector', desc: 'Reveal hidden and lookalike Unicode chars', categoryId: 'text', icon: Icons.spellcheck, upcoming: true),
-  ToolDef(id: 'large-type', name: 'Large Type', desc: 'Text, but big', categoryId: 'text', icon: Icons.fullscreen, upcoming: true),
-  ToolDef(id: 'line-height-calc', name: 'Line Height Calculator', desc: 'Calculate optimal line heights', categoryId: 'text', icon: Icons.format_line_spacing, upcoming: true),
-  ToolDef(id: 'typo-calc', name: 'Typography Calculator', desc: 'Convert between typographic units', categoryId: 'text', icon: Icons.format_size, upcoming: true),
+  ToolDef(id: 'unicode-inspector', name: 'Unicode Inspector', desc: 'Reveal hidden and lookalike Unicode chars', categoryId: 'text', icon: Icons.spellcheck),
+  ToolDef(id: 'large-type', name: 'Large Type', desc: 'Text, but big', categoryId: 'text', icon: Icons.fullscreen),
+  ToolDef(id: 'line-height-calc', name: 'Line Height Calculator', desc: 'Calculate optimal line heights', categoryId: 'text', icon: Icons.format_line_spacing),
+  ToolDef(id: 'typo-calc', name: 'Typography Calculator', desc: 'Convert between typographic units', categoryId: 'text', icon: Icons.format_size),
 
   // PDF & Print (11)
   ToolDef(id: 'pdf-preflight', name: 'PDF Preflight', desc: 'Analyse PDFs for print-readiness issues', categoryId: 'pdf', icon: Icons.fact_check_outlined, upcoming: true),
@@ -134,7 +134,7 @@ const kTools = <ToolDef>[
   ToolDef(id: 'imposer', name: 'Print Imposer', desc: 'Impose PDF pages for booklet & N-up print', categoryId: 'pdf', icon: Icons.menu_book_outlined, upcoming: true),
   ToolDef(id: 'zine-imposer', name: 'Zine Imposer', desc: 'Impose 8-page mini-zines and accordion folds', categoryId: 'pdf', icon: Icons.auto_stories_outlined, upcoming: true),
   ToolDef(id: 'riso-separator', name: 'Riso Separator', desc: 'Split image into spot colour layers for riso', categoryId: 'pdf', icon: Icons.layers, upcoming: true),
-  ToolDef(id: 'paper-sizes', name: 'Paper Sizes', desc: 'Reference for ISO A/B/C & US paper sizes', categoryId: 'pdf', icon: Icons.aspect_ratio, upcoming: true),
+  ToolDef(id: 'paper-sizes', name: 'Paper Sizes', desc: 'Reference for ISO A/B/C & US paper sizes', categoryId: 'pdf', icon: Icons.aspect_ratio),
 
   // Dev Tools (8) — 5 Live + 3 Upcoming
   ToolDef(id: 'json-formatter', name: 'JSON Formatter', desc: 'Format, minify & inspect JSON stats', categoryId: 'dev', icon: Icons.data_object, keywords: ['prettify', 'validate', 'parse']),
@@ -142,9 +142,9 @@ const kTools = <ToolDef>[
   ToolDef(id: 'cron-builder', name: 'Cron Builder', desc: 'Build cron expressions & preview next runs', categoryId: 'dev', icon: Icons.schedule, keywords: ['crontab', 'timer']),
   ToolDef(id: 'http-status', name: 'HTTP Status Search', desc: 'Search 1xx–5xx status codes & phrases', categoryId: 'dev', icon: Icons.public, keywords: ['404', '200', 'api']),
   ToolDef(id: 'uuid-generator', name: 'UUID Generator', desc: 'Generate bulk UUID v4, v7 & Nano IDs', categoryId: 'dev', icon: Icons.fingerprint, keywords: ['guid', 'id', 'random']),
-  ToolDef(id: 'meta-tag-genny', name: 'Meta Tag Generator', desc: 'Generate HTML & Open Graph meta tags', categoryId: 'dev', icon: Icons.label_outline, upcoming: true),
-  ToolDef(id: 'request-builder', name: 'Request Builder', desc: 'Compose a cURL or HTTP request', categoryId: 'dev', icon: Icons.terminal, upcoming: true),
-  ToolDef(id: 'tailwind-cheatsheet', name: 'Tailwind Cheat Sheet', desc: 'Quick reference for Tailwind classes', categoryId: 'dev', icon: Icons.menu_open, upcoming: true),
+  ToolDef(id: 'meta-tag-genny', name: 'Meta Tag Generator', desc: 'Generate HTML & Open Graph meta tags', categoryId: 'dev', icon: Icons.label_outline),
+  ToolDef(id: 'request-builder', name: 'Request Builder', desc: 'Compose a cURL or HTTP request', categoryId: 'dev', icon: Icons.terminal),
+  ToolDef(id: 'tailwind-cheatsheet', name: 'Tailwind Cheat Sheet', desc: 'Quick reference for Tailwind classes', categoryId: 'dev', icon: Icons.menu_open),
 
   // Codes (7) — 6 Live + 1 Upcoming (Braille is live too!)
   ToolDef(id: 'qr-generator', name: 'QR Generator', desc: 'Scannable styled QR codes with colours', categoryId: 'codes', icon: Icons.qr_code_2, keywords: ['url', 'wifi', 'scan']),
@@ -159,22 +159,22 @@ const kTools = <ToolDef>[
   ToolDef(id: 'password-generator', name: 'Password Generator', desc: 'Strong passwords & passphrases offline', categoryId: 'security', icon: Icons.key_outlined, keywords: ['entropy', 'random']),
   ToolDef(id: 'jwt-decoder', name: 'JWT Decoder', desc: 'Decode header, payload & expiry locally', categoryId: 'security', icon: Icons.verified_user_outlined, keywords: ['token', 'auth']),
   ToolDef(id: 'file-encrypter', name: 'File Encrypter', desc: 'Encrypt or decrypt files locally', categoryId: 'security', icon: Icons.shield_outlined, upcoming: true),
-  ToolDef(id: 'cert-decoder', name: 'Certificate Decoder', desc: 'Decode X509 certs, chains & CSRs', categoryId: 'security', icon: Icons.workspace_premium_outlined, upcoming: true),
+  ToolDef(id: 'cert-decoder', name: 'Certificate Decoder', desc: 'Decode X509 certs, chains & CSRs', categoryId: 'security', icon: Icons.workspace_premium_outlined),
 
   // Calculators (8) — 4 Live + 4 Upcoming
   ToolDef(id: 'base-converter', name: 'Base Converter', desc: 'BigInt DEC, HEX, BIN, OCT & Base-36', categoryId: 'calc', icon: Icons.swap_vert, keywords: ['radix', 'binary']),
   ToolDef(id: 'scientific-calculator', name: 'Scientific Calculator', desc: 'Expressions, trig, log & history tape', categoryId: 'calc', icon: Icons.calculate_outlined, keywords: ['math', 'sin']),
   ToolDef(id: 'time-calculator', name: 'Time Calculator', desc: 'Live Unix epoch, ISO & date diff', categoryId: 'calc', icon: Icons.access_time, keywords: ['utc', 'timestamp']),
   ToolDef(id: 'unit-converter', name: 'Unit Converter', desc: 'Length, weight, data, speed & temp', categoryId: 'calc', icon: Icons.scale_outlined, keywords: ['metric', 'imperial']),
-  ToolDef(id: 'algebra-calc', name: 'Algebra Calculator', desc: 'Symbolic algebra: simplify, factor, solve', categoryId: 'calc', icon: Icons.functions, upcoming: true),
-  ToolDef(id: 'expression-builder', name: 'Expression Builder', desc: 'Build expressions & copy as LaTeX', categoryId: 'calc', icon: Icons.calculate, upcoming: true),
-  ToolDef(id: 'crop-factor', name: 'Crop Factor Calculator', desc: 'Convert focal length & aperture by sensor', categoryId: 'calc', icon: Icons.camera_alt_outlined, upcoming: true),
-  ToolDef(id: 'graph-calc', name: 'Graph Calculator', desc: 'Plot and visualise math functions', categoryId: 'calc', icon: Icons.show_chart, upcoming: true),
+  ToolDef(id: 'algebra-calc', name: 'Algebra Calculator', desc: 'Symbolic algebra: simplify, factor, solve', categoryId: 'calc', icon: Icons.functions),
+  ToolDef(id: 'expression-builder', name: 'Expression Builder', desc: 'Build expressions & copy as LaTeX', categoryId: 'calc', icon: Icons.calculate),
+  ToolDef(id: 'crop-factor', name: 'Crop Factor Calculator', desc: 'Convert focal length & aperture by sensor', categoryId: 'calc', icon: Icons.camera_alt_outlined),
+  ToolDef(id: 'graph-calc', name: 'Graph Calculator', desc: 'Plot and visualise math functions', categoryId: 'calc', icon: Icons.show_chart),
 
   // Turbo-nerd Stuff (3) — All Upcoming
   ToolDef(id: 'shavian-transliterator', name: 'Shavian Transliterator', desc: 'Transliterate English to Shavian alphabet', categoryId: 'nerd', icon: Icons.translate, upcoming: true),
-  ToolDef(id: 'ipa-transcriber', name: 'IPA Transcription', desc: 'Transcribe English text into IPA', categoryId: 'nerd', icon: Icons.record_voice_over, upcoming: true),
-  ToolDef(id: 'recipe-table', name: 'Recipe Table', desc: 'Write recipes as a Cooking for Engineers table', categoryId: 'nerd', icon: Icons.table_chart_outlined, upcoming: true),
+  ToolDef(id: 'ipa-transcriber', name: 'IPA Transcription', desc: 'Transcribe English text into IPA', categoryId: 'nerd', icon: Icons.record_voice_over),
+  ToolDef(id: 'recipe-table', name: 'Recipe Table', desc: 'Write recipes as a Cooking for Engineers table', categoryId: 'nerd', icon: Icons.table_chart_outlined),
 ];
 
 ToolDef? findTool(String id) {

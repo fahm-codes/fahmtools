@@ -19,6 +19,7 @@ class CanonPalette {
     required this.warning,
     required this.success,
     required this.isDark,
+    this.fontFamily,
   });
 
   final String id;
@@ -38,6 +39,7 @@ class CanonPalette {
   final Color warning;
   final Color success;
   final bool isDark;
+  final String? fontFamily;
 
   Color get primarySoft => primary.withValues(alpha: isDark ? 0.16 : 0.11);
 }
@@ -59,7 +61,49 @@ class CanonThemeDef {
 }
 
 const kCanonThemes = <CanonThemeDef>[
-  // Default: Prussian Blueprint — distinctly fahmtools (separate from delphitools green)
+  // Default: FahmTools Coral — matches the official Swiss-army-knife logo (#F06D42)
+  CanonThemeDef(
+    id: 'fahm',
+    name: 'FahmTools',
+    light: CanonPalette(
+      id: 'fahm',
+      name: 'FahmTools',
+      bg: Color(0xFFFAF6F1),
+      card: Color(0xFFFFFCF8),
+      fg: Color(0xFF1A2230),
+      fgSecondary: Color(0xFF2B374C),
+      muted: Color(0xFFF0EAE1),
+      mutedFg: Color(0xFF5D6673),
+      accentBg: Color(0xFFF7E2D4),
+      border: Color(0xFFDFD5C8),
+      borderStrong: Color(0xFFC4B6A4),
+      primary: Color(0xFFDF5A2B),
+      primaryFg: Color(0xFFFFFCF8),
+      destructive: Color(0xFFC62828),
+      warning: Color(0xFFB96F08),
+      success: Color(0xFF1E7B42),
+      isDark: false,
+    ),
+    dark: CanonPalette(
+      id: 'fahm',
+      name: 'FahmTools',
+      bg: Color(0xFF0F141D),
+      card: Color(0xFF161D29),
+      fg: Color(0xFFF2ECE6),
+      fgSecondary: Color(0xFFD5DCE6),
+      muted: Color(0xFF1D2534),
+      mutedFg: Color(0xFF939DAC),
+      accentBg: Color(0xFF2D2322),
+      border: Color(0xFF263042),
+      borderStrong: Color(0xFF39465D),
+      primary: Color(0xFFF48252),
+      primaryFg: Color(0xFF14110F),
+      destructive: Color(0xFFEF6B73),
+      warning: Color(0xFFE5A94C),
+      success: Color(0xFF64C87E),
+      isDark: true,
+    ),
+  ),
   CanonThemeDef(
     id: 'blueprint',
     name: 'Blueprint',
@@ -229,6 +273,50 @@ const kCanonThemes = <CanonThemeDef>[
     ),
   ),
   CanonThemeDef(
+    id: 'pixel',
+    name: 'Pixel 8-Bit',
+    light: CanonPalette(
+      id: 'pixel',
+      name: 'Pixel 8-Bit',
+      bg: Color(0xFFE7F0D6),
+      card: Color(0xFFF3F8E9),
+      fg: Color(0xFF1A2811),
+      fgSecondary: Color(0xFF2D451D),
+      muted: Color(0xFFD5E3BF),
+      mutedFg: Color(0xFF4F663C),
+      accentBg: Color(0xFFC6D9A8),
+      border: Color(0xFF8EA773),
+      borderStrong: Color(0xFF3E562E),
+      primary: Color(0xFF2B5F24),
+      primaryFg: Color(0xFFF3F8E9),
+      destructive: Color(0xFFB3261E),
+      warning: Color(0xFFA86400),
+      success: Color(0xFF1E7B42),
+      isDark: false,
+      fontFamily: 'PixelifySans',
+    ),
+    dark: CanonPalette(
+      id: 'pixel',
+      name: 'Pixel 8-Bit',
+      bg: Color(0xFF0D101B),
+      card: Color(0xFF151A2B),
+      fg: Color(0xFFEDF4FF),
+      fgSecondary: Color(0xFFB8C9EA),
+      muted: Color(0xFF1D243B),
+      mutedFg: Color(0xFF8295BF),
+      accentBg: Color(0xFF283252),
+      border: Color(0xFF303E63),
+      borderStrong: Color(0xFF566CA3),
+      primary: Color(0xFFF5B700),
+      primaryFg: Color(0xFF0D101B),
+      destructive: Color(0xFFFF6B6B),
+      warning: Color(0xFFFFB74D),
+      success: Color(0xFF5CE08C),
+      isDark: true,
+      fontFamily: 'PixelifySans',
+    ),
+  ),
+  CanonThemeDef(
     id: 'slate',
     name: 'Slate Mono',
     light: CanonPalette(
@@ -302,6 +390,7 @@ class CanonScope extends InheritedWidget {
 ThemeData buildMaterialTheme(CanonPalette p) {
   return ThemeData(
     useMaterial3: true,
+    fontFamily: p.fontFamily,
     brightness: p.isDark ? Brightness.dark : Brightness.light,
     scaffoldBackgroundColor: p.bg,
     colorScheme: ColorScheme(
