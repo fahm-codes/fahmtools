@@ -1,0 +1,161 @@
+.dt-sticker-wall {
+	margin-top: 64px;
+	font-family: var(--canon-font);
+}
+
+.dt-sticker-wall-title {
+	margin: 0 0 4px;
+	color: var(--canon-foreground);
+	font-size: var(--canon-text-title3);
+	font-weight: var(--canon-weight-semibold);
+	line-height: 1.3;
+}
+
+.dt-sticker-wall-blurb {
+	max-width: 672px;
+	margin: 0 0 24px;
+	color: var(--canon-muted-foreground);
+	font-size: var(--canon-text-footnote);
+	line-height: 1.4;
+}
+
+.dt-sticker-bin {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	padding-block: 16px;
+	gap: 40px 12px;
+}
+
+@container (min-width: 640px) {
+	.dt-sticker-bin {
+		gap: 40px 24px;
+	}
+}
+
+.dt-sticker-btn {
+	position: relative;
+	padding: 0;
+	border: 0;
+	appearance: none;
+	background: none;
+	cursor: pointer;
+	line-height: 0;
+}
+
+.dt-sticker-btn:focus-visible {
+	outline: 2px solid var(--canon-primary);
+	outline-offset: 4px;
+}
+
+.dt-sticker-lift {
+	position: relative;
+	display: block;
+	transform: rotate(var(--dt-sticker-rot, 0deg));
+	transition: transform 0.18s ease;
+	will-change: transform, opacity;
+}
+
+.dt-sticker-btn:hover .dt-sticker-lift,
+.dt-sticker-btn:focus-visible .dt-sticker-lift {
+	transform: rotate(var(--dt-sticker-rot, 0deg)) scale(1.04)
+		translateY(-2%);
+}
+
+.dt-sticker-lift.is-hidden {
+	opacity: 0;
+	pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dt-sticker-lift {
+		transition: none;
+	}
+}
+
+.dt-sticker-peeled {
+	position: relative;
+	display: block;
+}
+
+/* shown by the peel; masks stay unfetched until then */
+.dt-sticker-silhouette,
+.dt-sticker-flap-holder {
+	position: absolute;
+	display: none;
+	inset: 0;
+}
+
+.dt-sticker-silhouette {
+	background: color-mix(
+		in srgb,
+		var(--canon-foreground) 10%,
+		transparent
+	);
+	mask: var(--dt-sticker-src) 0 0 / 100% 100% no-repeat;
+}
+
+.dt-sticker-flap-holder {
+	filter: drop-shadow(0 0 6px rgb(0 0 0 / 30%));
+}
+
+.dark .dt-sticker-flap-holder {
+	filter: drop-shadow(0 0 6px rgb(0 0 0 / 60%));
+}
+
+/* backing paper is white in both themes */
+.dt-sticker-flap {
+	position: absolute;
+	inset: 0;
+	background: #f7f7f7;
+	mask: var(--dt-sticker-src) 0 0 / 100% 100% no-repeat;
+	transform-origin: 0 0;
+}
+
+.dt-sticker-flap::before,
+.dt-sticker-flap::after {
+	position: absolute;
+	content: "";
+	inset: 0;
+}
+
+/* the print showing through the paper */
+.dt-sticker-flap::before {
+	background: var(--dt-sticker-src) 0 0 / 100% 100% no-repeat;
+	opacity: 0.05;
+}
+
+/* stops run from the fold line (100% - fold) to the corner (100%) */
+.dt-sticker-flap::after {
+	background: linear-gradient(
+		var(--dt-sheen-angle),
+		rgb(0 0 0 / 20%) calc(100% - var(--dt-fold) * 100%),
+		rgb(255 255 255 / 70%) calc(100% - var(--dt-fold) * 90%),
+		rgb(255 255 255 / 0%) calc(100% - var(--dt-fold) * 60%),
+		rgb(0 0 0 / 8%) 100%
+	);
+}
+
+.dt-sticker-img {
+	display: block;
+	width: 100%;
+	height: auto;
+	pointer-events: none;
+	user-select: none;
+}
+
+/* ios ToolStickerView spacing */
+.dt-canon-tool .canon-split-end:not(:empty) {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding-block: 32px 16px;
+}
+
+.dt-sticker-caption {
+	margin-top: 16px;
+	color: var(--canon-muted-foreground);
+	font-size: var(--canon-text-footnote);
+	text-align: center;
+}

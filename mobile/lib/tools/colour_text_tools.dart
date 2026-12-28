@@ -419,7 +419,7 @@ class TextDiffTool extends StatefulWidget {
 }
 
 class _TextDiffToolState extends State<TextDiffTool> {
-  final _a = TextEditingController(text: 'name: delphitools\ntheme: forest\nlogins: false');
+  final _a = TextEditingController(text: 'name: fahmtools\ntheme: forest\nlogins: false');
   final _b = TextEditingController(text: 'name: fahmtools\ntheme: blueprint\nlogins: false\nplatform: flutter');
 
   List<(String, String)> _diff(String aText, String bText) {

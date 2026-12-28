@@ -1,0 +1,73 @@
+/* no smoothing when scaled */
+.image-ditherer .dith-picture {
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	object-fit: contain;
+	image-rendering: pixelated;
+}
+
+/* names shrink, cells stay */
+.image-ditherer .dith-source {
+	flex-wrap: nowrap;
+}
+
+.image-ditherer .dith-source > .canon-row-label,
+.image-ditherer .dith-source .canon-row-text {
+	min-inline-size: 0;
+}
+
+.image-ditherer .dith-source > .canon-row-control {
+	flex: none;
+}
+
+.image-ditherer .dith-source .canon-row-title {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.image-ditherer .dith-source--shown {
+	box-shadow: inset 4px 0 0 var(--canon-primary);
+}
+
+.image-ditherer .dith-source--shown .canon-row-title {
+	color: var(--canon-primary);
+}
+
+.image-ditherer .dith-failed {
+	display: grid;
+	block-size: 100%;
+	place-items: center;
+	color: var(--canon-muted-foreground);
+}
+
+/* hidden for fast runs */
+.image-ditherer .dith-busy {
+	position: absolute;
+	inset-block-end: 12px;
+	inset-inline-end: 12px;
+	padding: 12px;
+	background: var(--canon-card);
+	color: var(--canon-primary);
+	opacity: 0;
+	animation: dith-busy-shown 0s 400ms forwards;
+}
+
+@keyframes dith-busy-shown {
+	to {
+		opacity: 1;
+	}
+}
+
+/* sliders share one start */
+.image-ditherer .dith-levels > .canon-row-label,
+.image-ditherer .dith-scale > .canon-row-label {
+	flex: 0 0 34%;
+}
+
+.image-ditherer .dith-levels > .canon-row-control,
+.image-ditherer .dith-scale > .canon-row-control {
+	flex: 1 1 0;
+	min-inline-size: 0;
+}

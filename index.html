@@ -1,23 +1,89 @@
-<!doctype html>
-<html lang="en" class="light" data-theme="forest">
+<!DOCTYPE html>
+<html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>fahmtools — indie digital toolkit</title>
-    <meta
-      name="description"
-      content="A collection of small, local-only browser tools. No logins, no paywalls, no data collection, forever."
-    />
-    <link rel="icon" type="image/jpeg" href="/assets/mascot.jpg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Open+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&display=swap"
-      rel="stylesheet"
-    />
+    <meta charset="utf-8">
+    <title>fahmtools</title>
+    <meta name="description" content="A collection of small, low stakes and low effort tools. No logins, no registration, no data collection. Everything runs locally in your browser.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="fahmtools">
+    <meta property="og:title" content="fahmtools — digital indie toolkit">
+    <meta property="og:description" content="A collection of small, low stakes and low effort tools. No logins, no registration, no data collection. Everything runs locally in your browser.">
+    <meta property="og:image" content="/heroes/fahm-1.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="fahmtools hero image">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="fahmtools — digital indie toolkit">
+    <meta name="twitter:description" content="A collection of small, low stakes and low effort tools. No logins, no registration, no data collection. Everything runs locally in your browser.">
+    <meta name="twitter:image" content="/heroes/fahm-1.jpg">
+    <meta name="twitter:image:alt" content="fahmtools hero image">
+    <meta name="twitter:image:width" content="1200">
+    <meta name="twitter:image:height" content="630">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/mascots/fahm.jpg">
+
+    <script>
+      (function () {
+        try {
+          // app/lib/local-storage.ts: nothing else is read until ls-allowed is 'true'
+          var allowed = false;
+          var values = {};
+          try {
+            allowed = localStorage.getItem('ls-allowed') === 'true';
+            // app/lib/settings/storage.ts; legacy 'theme' until the app migrates it
+            if (allowed) values = JSON.parse(localStorage.getItem('dt:settings')).values || {};
+          } catch (e) {}
+          // 31 October only; ?halloween previews it
+          var d = new Date();
+          if ((values['appearance.seasonalFlair'] !== false && d.getMonth() === 9 && d.getDate() === 31) || /[?&]halloween\b/.test(location.search))
+            document.documentElement.classList.add('halloween');
+          // same mapping as displayAttributes() in app/services/theme.ts
+          var display = {
+            density: values['appearance.density'] === 'comfortable' && 'comfortable',
+            focus: values['a11y.focusRing'] === 'always' && 'always',
+            targets: values['a11y.largerTargets'] === true && 'large',
+            links: values['a11y.underlineLinks'] === true && 'underline',
+            ligatures: values['tools.codeLigatures'] === false && 'off'
+          };
+          for (var k in display) if (display[k]) document.documentElement.setAttribute('data-' + k, display[k]);
+          var t = values['appearance.mode'] || (allowed && localStorage.getItem('theme'));
+          var dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme:dark)').matches);
+          // delphicanon tokens follow prefers-color-scheme unless html.light is set
+          document.documentElement.classList.add(dark ? 'dark' : 'light');
+          var theme = values['appearance.theme'] || 'blueprint';
+          // the default theme has no data-theme rules; unknown ids match no css
+          if (typeof theme === 'string' && theme !== 'default' && /^[a-z0-9][\w.-]{0,63}$/i.test(theme))
+            document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+        // ctrl+shift+h toggles the halloween preview
+        addEventListener('keydown', function (e) {
+          if (!e.ctrlKey || !e.shiftKey || e.code !== 'KeyH') return;
+          e.preventDefault();
+          var u = new URL(location.href);
+          if (u.searchParams.has('halloween')) u.searchParams.delete('halloween');
+          else u.searchParams.set('halloween', '');
+          location.href = u.href;
+        });
+      })();
+    </script>
+
+    {{content-for "head"}}
+
+    <link integrity="" rel="stylesheet" href="/@embroider/virtual/vendor.css">
+
+    {{content-for "head-footer"}}
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    {{content-for "body"}}
+
+    <script src="/@embroider/virtual/vendor.js"></script>
+    <script type="module">
+      import Application from './app/app';
+      import environment from './app/config/environment';
+
+      Application.create(environment.APP);
+    </script>
+
+    {{content-for "body-footer"}}
   </body>
 </html>

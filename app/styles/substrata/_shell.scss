@@ -1,0 +1,41 @@
+// canvas owns pan/zoom
+.sub-editor-viewport {
+	position: fixed;
+	inset: 0;
+	display: flex;
+	block-size: 100dvh;
+	inline-size: 100vw;
+	flex-direction: column;
+	overflow: hidden;
+	background-color: var(--background);
+	color: var(--foreground);
+}
+
+.sub-shell-canvas-area {
+	position: relative;
+	display: flex;
+	min-block-size: 0;
+	min-inline-size: 0;
+	flex: 1;
+}
+
+.sub-empty-card {
+	pointer-events: auto;
+	inline-size: 264px;
+	border: 1px solid var(--border);
+	background-color: var(--background);
+	box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%);
+}
+
+.sub-empty-actions {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	border-inline: 0;
+	border-block-start: 0;
+}
+
+.sub-empty-note {
+	padding: 8px 12px;
+	text-align: center;
+	font-size: 10.5px;
+	color: var(--muted-foreground);
+}

@@ -180,6 +180,44 @@ class _FahmShellState extends State<FahmShell> {
   }
 
   Widget _buildToolBody(String id) {
+    final def = findTool(id);
+    if (def != null && def.upcoming) {
+      final p = CanonScope.of(context);
+      return CanonToolScroll(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(24),
+            decoration: BoxDecoration(
+              color: p.card,
+              border: Border.all(color: p.primary, width: 2),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Icon(def.icon, size: 28, color: p.primary),
+                    const SizedBox(width: 10),
+                    CanonBadge(text: 'Upcoming on Android', tone: p.warning),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                Text(def.name, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700)),
+                const SizedBox(height: 6),
+                Text(def.desc, style: TextStyle(fontSize: 15, color: p.mutedFg)),
+                const SizedBox(height: 14),
+                Text(
+                  'This tool is already included in the full fahmtools web app and is queued for native Android support in an upcoming release.',
+                  style: TextStyle(fontSize: 14, height: 1.45, color: p.fg),
+                ),
+                const SizedBox(height: 16),
+                ElevatedButton(onPressed: _openHome, child: const Text('Back to All Tools')),
+              ],
+            ),
+          ),
+        ],
+      );
+    }
     return switch (id) {
       'json-formatter' => const JsonFormatterTool(),
       'regex-tester' => const RegexTesterTool(),
@@ -331,13 +369,19 @@ class _FahmShellState extends State<FahmShell> {
       onTap: () => _openTool(tool.id),
       child: Container(
         padding: EdgeInsets.all(compact ? 10 : 12),
-        decoration: BoxDecoration(color: p.card, border: Border.all(color: p.border)),
+        decoration: BoxDecoration(
+          color: tool.upcoming ? p.muted.withValues(alpha: 0.5) : p.card,
+          border: Border.all(color: p.border),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                Icon(tool.icon, size: 19, color: p.primary),
+                Icon(tool.icon, size: 19, color: tool.upcoming ? p.mutedFg : p.primary),
+                const SizedBox(width: 6),
+                if (tool.upcoming)
+                  CanonBadge(text: 'Upcoming', tone: p.warning),
                 const Spacer(),
                 GestureDetector(
                   onTap: () => widget.onToggleStar(tool.id),
@@ -421,8 +465,8 @@ class _FahmShellState extends State<FahmShell> {
                             Expanded(
                               child: TextField(
                                 controller: _searchCtrl,
-                                decoration: const InputDecoration(
-                                  hintText: 'Search 26 offline tools...',
+                                decoration: InputDecoration(
+                                  hintText: 'Search all ${kTools.length} tools (26 live + upcoming)...',
                                   border: InputBorder.none,
                                   enabledBorder: InputBorder.none,
                                   focusedBorder: InputBorder.none,
@@ -548,7 +592,7 @@ class _FahmShellState extends State<FahmShell> {
           itemCount: items.length,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: cols,
-            mainAxisExtent: 108,
+            mainAxisExtent: 122,
           ),
           itemBuilder: (_, i) => _buildToolCard(items[i]),
         );
@@ -623,7 +667,7 @@ class _FahmShellState extends State<FahmShell> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('fahmtools', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, fontStyle: FontStyle.italic, color: p.fg)),
-                          Text('indie tools · v1.0.0', style: TextStyle(fontFamily: 'monospace', fontSize: 11, color: p.mutedFg)),
+                          Text('indie tools · v1.1.0', style: TextStyle(fontFamily: 'monospace', fontSize: 11, color: p.mutedFg)),
                         ],
                       ),
                     ),
@@ -733,7 +777,7 @@ class _FahmShellState extends State<FahmShell> {
                     title: const Text('About'),
                     onTap: () {
                       Navigator.of(context).pop();
-                      _openInfoDialog('About fahmtools', 'fahmtools v1.0.0 — 26 offline utilities inspired by delphitools. Open-source and built with Flutter.');
+                      _openInfoDialog('About fahmtools', 'fahmtools v1.1.0 — full offline-first toolkit by fahm-codes. 26 native Android tools live now, plus the complete catalog marked Upcoming (already live on web).');
                     },
                   ),
                 ],

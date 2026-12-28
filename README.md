@@ -2,7 +2,7 @@
 
 <img src="docs/fahmtools-banner.svg" alt="FahmTools — Offline Digital Toolkit" width="520" />
 
-### Private, offline-first utility toolkit for Web & Android — powered by `React` & `Flutter`.
+### Private, offline-first utility toolkit for Web & Android — powered by `Ember/Vite` & `Flutter`.
 
 <p>
   <a href="https://github.com/fahm-codes/fahmtools/releases/latest">
@@ -12,7 +12,7 @@
     <img src="https://img.shields.io/github/actions/workflow/status/fahm-codes/fahmtools/release-apk.yml?label=android&style=flat" alt="Android Build" />
   </a>
   <img src="https://img.shields.io/badge/platform-Web%20%7C%20Android%207%2B-555555?style=flat" alt="Platform" />
-  <img src="https://img.shields.io/badge/engine-React%20%2B%20Flutter-555555?style=flat" alt="Engine" />
+  <img src="https://img.shields.io/badge/engine-WASM%20%2B%20Flutter-555555?style=flat" alt="Engine" />
   <img src="https://img.shields.io/badge/server-%240%20%2F%20on--device-22a04b?style=flat" alt="Serverless On-Device" />
 </p>
 
@@ -32,11 +32,11 @@
 
 ## Features
 
-- **100% On-Device** — every file, image, PDF, hash, QR code, password, and JWT stays inside your browser or phone.
+- **100% On-Device** — images, PDFs, audio, video, hashes, QR codes, passwords, and JWTs run locally inside your browser or phone.
 - **Zero Accounts, Zero Ads, Zero Tracking** — no sign-ups, no paywalls, no analytics, no remote servers.
-- **55 Web Tools & 26 Native Android Tools** — fast, clean, single-purpose utilities designed for everyday work.
-- **5 Canon Themes (Light & Dark)** — Blueprint, Terracotta, Forest Paper, Risograph, and Slate Mono.
-- **Smart Workflows & Quick Search** — chain tools together, star your favorites, and jump anywhere with `Ctrl+K`.
+- **Full 100+ Web Tool Suite + 3 Full WASM Studios** — Substrata, Errata, Schemata, Audio & Video, PDF & Print, Images, Colour, Text, Dev Tools, Codes, Security, Calculators & more.
+- **Android Companion App (`mobile/`)** — full tool catalog in native Flutter with **26 live offline tools** and the rest clearly marked **Upcoming**.
+- **Blueprint Default + 25+ Themes** — Light & Dark modes, collapsible sidebar, smart file-drop omnibox, workflows, and printable PNG stickers.
 
 ---
 
@@ -59,59 +59,53 @@ Grab the latest compiled Android APK directly from GitHub Releases:
 
 ## Suites
 
-Built-in full-screen studio apps included inside the web version:
+Built-in full-screen studio apps included in the web version:
 
 | Suite | Purpose | Highlights |
 | :--- | :--- | :--- |
-| **Strata** | Image Editor | Brush, shapes, text markup, filters, rotate/flip, PNG/JPEG/WebP export |
-| **Folio** | PDF Studio | Merge, reorder, rotate, delete pages, stamp page numbers via `pdf-lib` |
-| **Forma** | File Inspector & Converter | SHA-1 / SHA-256 / SHA-512 checksums, hex dump, JSON ↔ CSV / TSV |
+| **Substrata** | Image Editor | Layers, masks, crop, brush, LUT filters, text markup & export |
+| **Errata** | PDF Editor | Real browser PDF editing via `MuPDF` WASM — redact, forms, sign & impose |
+| **Schemata** | File Converter | Images (`ImageMagick` / `jSquash`), audio, archives, SQLite, Parquet, hex & checksums |
 
 ---
 
 ## Web Tools
 
-52 local-only utilities grouped across 10 categories:
+Full client-side catalog across 11 categories:
 
-| Category | Tools |
-| :--- | :--- |
-| **Dev Tools** | JSON Formatter (interactive tree), Regex Tester, Cron Builder, HTTP Status Search, UUID / Nano ID Generator, Meta Tag Generator, Request Builder |
-| **Codes** | QR Generator, Barcode Generator, Encoding & Hash Tools, Morse Code (Web Audio playback), NATO Phonetic |
-| **Colour** | Colour Converter (HEX/RGB/HSL/HSV/CMYK/OKLCH), WCAG 2.1 Contrast Checker, Gradient Generator, Harmony Generator, Palette Generator, Tailwind Shades, Colour Blindness Simulator, Palette Extractor, Pixel Picker |
-| **Images & Assets** | Image Compressor, Image Converter, Favicon Generator, Base64 Image Encoder, Metadata Stripper, Placeholder Generator, SVG Optimiser, Artwork Enhancer |
-| **Social Media** | Matte Generator, Social Media Cropper, Watermarker |
-| **Typography & Text** | Word Counter, Text Diff (LCS), Markdown Editor, PX to REM, Line Height Calculator, Text Scratchpad, Large Type |
-| **PDF & Print** | Images to PDF, PDF Organiser, PDF Page Numbers, Paper Sizes |
-| **Security** | Password & Passphrase Generator, JWT Decoder |
-| **Calculators** | Base Converter (BigInt), Scientific Calculator, Time Calculator, Unit Converter, Graph Calculator |
-| **Turbo-nerd Stuff** | Braille Converter, Cipher Decoder (Caesar brute-force & Atbash) |
+| Category | Count | Highlights |
+| :--- | :---: | :--- |
+| **Images & Assets** | 19 | Background Remover, Image Compressor/Converter (PNG/JPG/WebP/AVIF/JXL), De-skewer, Ditherer, Diff, Tracer, SVG Optimiser, Metadata Stripper |
+| **Audio & Video** | 17 | Auto Subtitle, Subtitle Studio, Audio/Video Trimmer, Compressor, Normaliser, Extractor, Muter, Video to GIF, Screen & Voice Recorder, Waveform |
+| **Typography & Text** | 13 | Document Converter (`pandoc`), Markdown Editor, Font File Explorer, Font Subsetter, Glyph Browser, Unicode Inspector, Text Diff, Word Counter |
+| **PDF & Print** | 11 | PDF Preflight, Organiser, Compressor, Rotate & Crop, Page Numbers, Images ↔ PDF, Print Imposer, Zine Imposer, Riso Separator, Paper Sizes |
+| **Colour** | 11 | Colour Atlas, Blindness Simulator, Converter, WCAG Contrast, Gradient, Harmony, Palette Collection/Extractor/Generator, Pixel Picker, Tailwind Shades |
+| **Dev Tools** | 8 | JSON Formatter, Regex Tester, Cron Builder, HTTP Status, Meta Tag Generator, Request Builder, Tailwind Cheat Sheet, UUID Generator |
+| **Calculators** | 8 | Algebra, Expression Builder, Graph, Scientific, Base Converter, Crop Factor, Time Calculator, Unit Converter |
+| **Codes** | 7 | QR Generator, Barcode Generator, Cipher Decoder, Encoding Tools, Morse Code, NATO Phonetic, Braille Converter |
+| **Security** | 4 | Password Generator, File Encrypter (`age`), JWT Decoder, X.509 Certificate Decoder |
+| **Social Media** | 4 | Matte Generator, Seamless Scroll Generator, Social Media Cropper, Watermarker |
+| **Turbo-nerd Stuff** | 3 | Shavian Transliterator, IPA Transcription, Recipe Table |
 
 ---
 
 ## Android App
 
-The native **Flutter** app lives in [`mobile/`](mobile/) and ships **26 offline tools** across 7 categories with local starred tools, workflows, bundled artwork, and 5 switchable themes (defaulting to **Blueprint**).
+The native **Flutter** app lives in [`mobile/`](mobile/) and displays the **full catalog across 12 categories** (defaulting to **Blueprint** with 5 selectable themes):
 
-| Category | Included Tools |
-| :--- | :--- |
-| **Dev Tools** | JSON Formatter, Regex Tester, Cron Builder, HTTP Status Search, UUID v4 / v7 / Nano ID |
-| **Codes** | QR Generator, Barcode Generator, Encoding & SHA/MD5 Hashes, Morse Code, NATO Phonetic |
-| **Colour** | Colour Converter, Contrast Checker, Palette Generator, Tailwind Shades |
-| **Typography & Text** | Word Counter, Text Diff (LCS), PX to REM, Text Scratchpad |
-| **Security** | Password & Passphrase Generator, JWT Decoder |
-| **Calculators** | Base Converter (BigInt), Scientific Calculator, Time Calculator, Unit Converter |
-| **Turbo-nerd Stuff** | Braille Converter, Cipher Decoder |
+- **26 Live Native Tools**: JSON Formatter, Regex Tester, Cron Builder, HTTP Status, UUID Generator, QR Generator, Barcode Generator, Encoding & SHA/MD5 Hashes, Morse Code, NATO Phonetic, Braille Converter, Cipher Decoder, Colour Converter, Contrast Checker, Palette Generator, Tailwind Shades, Word Counter, Text Diff, PX to REM, Text Scratchpad, Password Generator, JWT Decoder, Base Converter, Scientific Calculator, Time Calculator, Unit Converter.
+- **Upcoming on Android**: All remaining Suites, Audio & Video, PDF & Print, Images & Assets, Social Media, and extra tools are listed clearly with an **Upcoming** badge (available now on web).
 
 ---
 
 ## Build From Source
 
-### Web (`React` + `Vite`)
+### Web
 
 ```bash
-npm install
-npm run dev
-npm run build
+npm install --legacy-peer-deps
+npm run start   # local dev server (port 3000)
+npm run build   # production build -> dist/
 ```
 
 ### Android (`Flutter`)
@@ -129,13 +123,17 @@ flutter build apk --release
 Every push to `main` touching `mobile/` builds and uploads `fahmtools-release.apk` as a workflow artifact. Pushing a tag cuts a full GitHub Release automatically:
 
 ```bash
-git tag v1.0.1
-git push origin v1.0.1
+git tag v1.1.0
+git push origin v1.1.0
 ```
 
 To use your own signing certificate in CI, add repository secrets `KEYSTORE_BASE64`, `KEY_ALIAS`, `KEYSTORE_PASSWORD`, and `KEY_PASSWORD`.
 
 ---
+
+## License & Notices
+
+Core code is licensed under **Zero-Clause BSD (0BSD)**; see [`LICENSE`](LICENSE) and [`ACKNOWLEDGEMENTS.md`](ACKNOWLEDGEMENTS.md) for third-party component notices (`MuPDF` AGPL-3.0, MIT, BSD, OFL fonts, CC BY-SA 4.0 LUTs).
 
 <div align="center">
 
