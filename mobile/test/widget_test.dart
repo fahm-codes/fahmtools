@@ -14,7 +14,7 @@ void main() {
     await tester.tap(find.text('A collection of small, low-stakes tools.'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
-    expect(find.text('51 LIVE · 57 UPCOMING · 100% OFFLINE'), findsOneWidget);
+    expect(find.text('66 LIVE · 42 UPCOMING · 100% OFFLINE'), findsOneWidget);
 
     await tester.ensureVisible(find.text('JSON Formatter').first);
     await tester.tap(find.text('JSON Formatter').first);

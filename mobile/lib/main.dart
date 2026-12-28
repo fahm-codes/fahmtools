@@ -3,6 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'data/registry.dart';
 import 'theme/canon_theme.dart';
+import 'tools/av_audio_tools.dart';
+import 'tools/av_studio_tools.dart';
+import 'tools/av_video_tools.dart';
 import 'tools/calc_tools.dart';
 import 'tools/code_sec_tools.dart';
 import 'tools/colour_text_tools.dart';
@@ -291,6 +294,21 @@ class _FahmShellState extends State<FahmShell> {
       'crop-factor' => const CropFactorTool(),
       'recipe-table' => const RecipeTableTool(),
       'ipa-transcriber' => const IpaTranscriberTool(),
+      'audio-atlas' => const AudioAtlasTool(),
+      'video-atlas' => const VideoAtlasTool(),
+      'audio-extractor' => const AudioExtractorTool(),
+      'audio-normaliser' => const AudioNormaliserTool(),
+      'audio-trimmer' => const AudioTrimmerTool(),
+      'auto-subtitle' => const AutoSubtitleTool(),
+      'frame-extractor' => const FrameExtractorTool(),
+      'screen-recorder' => const ScreenRecorderTool(),
+      'subtitle-studio' => const SubtitleStudioTool(),
+      'video-compressor' => const VideoCompressorTool(),
+      'video-muter' => const VideoMuterTool(),
+      'video-to-gif' => const VideoToGifTool(),
+      'video-trimmer' => const VideoTrimmerTool(),
+      'voice-recorder' => const VoiceRecorderTool(),
+      'waveform-genny' => const WaveformGennyTool(),
       _ => const Center(child: Text('Tool not found')),
     };
   }
@@ -708,13 +726,12 @@ class _FahmShellState extends State<FahmShell> {
           // Continuous suite marquee ribbon (dt-suite-marquee)
           const SuiteMarqueeBand(
             items: [
-              '51 Live Offline Tools',
+              '66 Live Offline Tools',
+              '17/17 Audio & Video',
               'Zero Tracking',
               '4 Font Styles',
               '7 Colour Themes',
-              'Substrata',
-              'Errata',
-              'Schemata',
+              'Media3 Transcoding',
               '108 Total Catalog',
             ],
           ),
@@ -863,7 +880,7 @@ class _FahmShellState extends State<FahmShell> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('fahmtools', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, fontStyle: FontStyle.italic, color: p.fg)),
-                          Text('indie tools · v1.2.2', style: TextStyle(fontFamily: 'monospace', fontSize: 11, color: p.mutedFg)),
+                          Text('indie tools · v1.3.0', style: TextStyle(fontFamily: 'monospace', fontSize: 11, color: p.mutedFg)),
                         ],
                       ),
                     ),
@@ -973,7 +990,7 @@ class _FahmShellState extends State<FahmShell> {
                     title: const Text('About'),
                     onTap: () {
                       Navigator.of(context).pop();
-                      _openInfoDialog('About fahmtools', 'fahmtools v1.2.2 — full offline-first toolkit by fahm-codes. 51 native Android tools live now, independent Font Style & Colour Theme selectors, full motion system (drifting hero grid, 3D flip card, marquee ribbon, sheen cards, spring stars, collapsible categories, staggered entrances), and 57 heavy WASM/media tools marked Upcoming (live on web).');
+                      _openInfoDialog('About fahmtools', 'fahmtools v1.3.0 — full offline-first toolkit by fahm-codes. 66 native Android tools live now (all 17/17 Audio & Video tools powered by native Android MediaMuxer, MediaCodec, MediaProjection, Media3 Transformer, pure-Dart WAV DSP & GIF89a encoder), 4 independent Font Styles, 7 Colour Themes, full motion system, and 42 remaining tools marked Upcoming (live on web).');
                     },
                   ),
                 ],
