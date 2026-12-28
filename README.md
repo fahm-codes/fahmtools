@@ -17,6 +17,9 @@
   <img src="https://img.shields.io/badge/platform-Web%20%7C%20Android%207%2B-555555?style=flat" alt="Platform" />
   <img src="https://img.shields.io/badge/engine-WASM%20%2B%20Flutter-555555?style=flat" alt="Engine" />
   <img src="https://img.shields.io/badge/server-%240%20%2F%20on--device-22a04b?style=flat" alt="Serverless On-Device" />
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/license-MIT-blue?style=flat" alt="MIT License" />
+  </a>
 </p>
 
 <p>
@@ -134,9 +137,9 @@ To use your own signing certificate in CI, add repository secrets `KEYSTORE_BASE
 
 ---
 
-## License & Notices
+## License
 
-Core code is licensed under **Zero-Clause BSD (0BSD)**; see [`LICENSE`](LICENSE) and [`ACKNOWLEDGEMENTS.md`](ACKNOWLEDGEMENTS.md) for third-party component notices (`MuPDF` AGPL-3.0, MIT, BSD, OFL fonts, CC BY-SA 4.0 LUTs).
+Licensed under the [**MIT License**](LICENSE) — see [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md) and [`ACKNOWLEDGEMENTS.md`](ACKNOWLEDGEMENTS.md) for third-party component notices (`MuPDF` AGPL-3.0, MIT, BSD, Apache-2.0, OFL fonts, CC BY-SA 4.0 LUTs).
 
 <div align="center">
 
