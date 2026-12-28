@@ -25,7 +25,7 @@ A local-first collection of small, crisp, zero-tracking browser utilities — in
 - **Calculators** — Base Converter (BigInt), Scientific Calculator, Time Calculator, Unit Converter, Graph Calculator
 - **Turbo-nerd Stuff** — Braille Converter, Cipher Decoder (Caesar brute-force & Atbash)
 
-## Development
+## Development (Web)
 
 ```bash
 npm install
@@ -34,3 +34,23 @@ npm run build
 ```
 
 Everything runs locally in the browser using React, Vite, Vanilla CSS, `lucide-react`, `qrcode`, `jsbarcode`, `pdf-lib`, and `marked`.
+
+## Android App (Flutter) & Release APK
+
+The Flutter Android version lives in [`mobile/`](mobile/) and ships **26 offline tools** across 7 categories with 5 selectable Canon themes (defaulting to **Blueprint**, plus **Terracotta**, **Forest Paper**, **Risograph**, and **Slate Mono**), Light/Dark modes, local starred tools, workflows, and bundled artwork.
+
+```bash
+cd mobile
+flutter pub get
+flutter analyze
+flutter test
+flutter build apk --release
+```
+
+### Automated GitHub Actions APK Releases
+
+Workflow: [`.github/workflows/release-apk.yml`](.github/workflows/release-apk.yml)
+
+- **Push to `main`** (changes under `mobile/` or the workflow): analyzes, tests, builds `fahmtools-release.apk`, and uploads it as a downloadable Actions artifact.
+- **Push a tag** (e.g. `git tag v1.0.0 && git push origin v1.0.0`) or run manually via **Actions → Run workflow** with a `release_tag`: builds and publishes a **GitHub Release** with `fahmtools-release.apk` attached.
+- **Signing**: falls back to debug signing automatically so CI succeeds out of the box. For Play Store / permanent release signing, add repository secrets `KEYSTORE_BASE64`, `KEY_ALIAS`, `KEYSTORE_PASSWORD`, and `KEY_PASSWORD`.

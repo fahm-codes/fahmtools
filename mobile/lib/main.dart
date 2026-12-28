@@ -1,0 +1,807 @@
+import 'dart:math';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'data/registry.dart';
+import 'theme/canon_theme.dart';
+import 'tools/calc_tools.dart';
+import 'tools/code_sec_tools.dart';
+import 'tools/colour_text_tools.dart';
+import 'tools/dev_tools.dart';
+import 'widgets/canon_widgets.dart';
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const FahmToolsApp());
+}
+
+enum AppRouteKind { home, workflows, tool }
+
+class FahmToolsApp extends StatefulWidget {
+  const FahmToolsApp({super.key});
+
+  @override
+  State<FahmToolsApp> createState() => _FahmToolsAppState();
+}
+
+class _FahmToolsAppState extends State<FahmToolsApp> {
+  String _themeId = 'blueprint';
+  bool _isDark = false;
+  bool _showHeroArt = true;
+  int _heroIdx = 0;
+  bool _storageOn = true;
+  List<String> _starred = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPrefs();
+  }
+
+  Future<void> _loadPrefs() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final enabled = prefs.getBool('ft_storage') ?? true;
+      if (!mounted) return;
+      setState(() {
+        _storageOn = enabled;
+        if (enabled) {
+          _themeId = prefs.getString('ft_theme') ?? 'blueprint';
+          _isDark = prefs.getBool('ft_dark') ?? false;
+          _showHeroArt = prefs.getBool('ft_hero') ?? true;
+          _starred = prefs.getStringList('ft_starred') ?? [];
+        }
+      });
+    } catch (_) {}
+  }
+
+  Future<void> _savePrefs() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('ft_storage', _storageOn);
+      if (_storageOn) {
+        await prefs.setString('ft_theme', _themeId);
+        await prefs.setBool('ft_dark', _isDark);
+        await prefs.setBool('ft_hero', _showHeroArt);
+        await prefs.setStringList('ft_starred', _starred);
+      }
+    } catch (_) {}
+  }
+
+  void _toggleStar(String id) {
+    setState(() {
+      if (_starred.contains(id)) {
+        _starred = _starred.where((x) => x != id).toList();
+      } else {
+        _starred = [..._starred, id];
+      }
+    });
+    _savePrefs();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = resolveCanonPalette(_themeId, _isDark);
+    return CanonScope(
+      palette: palette,
+      child: MaterialApp(
+        title: 'fahmtools',
+        debugShowCheckedModeBanner: false,
+        theme: buildMaterialTheme(palette),
+        home: FahmShell(
+          themeId: _themeId,
+          isDark: _isDark,
+          showHeroArt: _showHeroArt,
+          heroIdx: _heroIdx,
+          storageOn: _storageOn,
+          starred: _starred,
+          onToggleDark: () {
+            setState(() => _isDark = !_isDark);
+            _savePrefs();
+          },
+          onSetTheme: (id) {
+            setState(() => _themeId = id);
+            _savePrefs();
+          },
+          onSetShowHero: (v) {
+            setState(() => _showHeroArt = v);
+            _savePrefs();
+          },
+          onShuffleHero: () => setState(() => _heroIdx = (_heroIdx + 1) % 2),
+          onToggleStorage: (v) {
+            setState(() => _storageOn = v);
+            _savePrefs();
+          },
+          onToggleStar: _toggleStar,
+        ),
+      ),
+    );
+  }
+}
+
+class FahmShell extends StatefulWidget {
+  const FahmShell({
+    super.key,
+    required this.themeId,
+    required this.isDark,
+    required this.showHeroArt,
+    required this.heroIdx,
+    required this.storageOn,
+    required this.starred,
+    required this.onToggleDark,
+    required this.onSetTheme,
+    required this.onSetShowHero,
+    required this.onShuffleHero,
+    required this.onToggleStorage,
+    required this.onToggleStar,
+  });
+
+  final String themeId;
+  final bool isDark;
+  final bool showHeroArt;
+  final int heroIdx;
+  final bool storageOn;
+  final List<String> starred;
+  final VoidCallback onToggleDark;
+  final ValueChanged<String> onSetTheme;
+  final ValueChanged<bool> onSetShowHero;
+  final VoidCallback onShuffleHero;
+  final ValueChanged<bool> onToggleStorage;
+  final ValueChanged<String> onToggleStar;
+
+  @override
+  State<FahmShell> createState() => _FahmShellState();
+}
+
+class _FahmShellState extends State<FahmShell> {
+  AppRouteKind _route = AppRouteKind.home;
+  String? _toolId;
+  String _search = '';
+  String _drawerSearch = '';
+  final _searchCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
+
+  void _openTool(String id) {
+    setState(() {
+      _route = AppRouteKind.tool;
+      _toolId = id;
+    });
+  }
+
+  void _openHome() {
+    setState(() {
+      _route = AppRouteKind.home;
+      _toolId = null;
+    });
+  }
+
+  Widget _buildToolBody(String id) {
+    return switch (id) {
+      'json-formatter' => const JsonFormatterTool(),
+      'regex-tester' => const RegexTesterTool(),
+      'cron-builder' => const CronBuilderTool(),
+      'http-status' => const HttpStatusTool(),
+      'uuid-generator' => const UuidGeneratorTool(),
+      'qr-generator' => const QrGeneratorTool(),
+      'barcode-generator' => const BarcodeGeneratorTool(),
+      'encoding-tools' => const EncodingToolsWidget(),
+      'morse-code' => const MorseCodeTool(),
+      'nato-phonetic' => const NatoPhoneticTool(),
+      'colour-converter' => const ColourConverterTool(),
+      'contrast-checker' => const ContrastCheckerTool(),
+      'palette-generator' => const PaletteGeneratorTool(),
+      'tailwind-shades' => const TailwindShadesTool(),
+      'word-counter' => const WordCounterTool(),
+      'text-diff' => const TextDiffTool(),
+      'px-to-rem' => const PxToRemTool(),
+      'text-scratchpad' => const TextScratchpadTool(),
+      'password-generator' => const PasswordGeneratorTool(),
+      'jwt-decoder' => const JwtDecoderTool(),
+      'base-converter' => const BaseConverterTool(),
+      'scientific-calculator' => const ScientificCalcTool(),
+      'time-calculator' => const TimeCalculatorTool(),
+      'unit-converter' => const UnitConverterTool(),
+      'braille-converter' => const BrailleConverterTool(),
+      'cipher-decoder' => const CipherDecoderTool(),
+      _ => const Center(child: Text('Tool not found')),
+    };
+  }
+
+  void _openSettingsDialog() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) {
+        return StatefulBuilder(builder: (ctx, setModal) {
+          final p = CanonScope.of(context);
+          return AlertDialog(
+            backgroundColor: p.card,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.zero,
+              side: BorderSide(color: p.primary, width: 2),
+            ),
+            title: Text('Settings', style: TextStyle(fontWeight: FontWeight.w700, fontStyle: FontStyle.italic, color: p.fg)),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text('DISPLAY MODE', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: p.mutedFg)),
+                  const SizedBox(height: 6),
+                  CanonSegmented<bool>(
+                    options: const [(false, 'Light Paper'), (true, 'Dark Ink')],
+                    selected: widget.isDark,
+                    onChanged: (v) {
+                      if (v != widget.isDark) widget.onToggleDark();
+                      setModal(() {});
+                    },
+                  ),
+                  const SizedBox(height: 14),
+                  Text('COLOUR PALETTE', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: p.mutedFg)),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final th in kCanonThemes)
+                        InkWell(
+                          onTap: () {
+                            widget.onSetTheme(th.id);
+                            setModal(() {});
+                          },
+                          child: Container(
+                            width: 116,
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: p.bg,
+                              border: Border.all(
+                                color: widget.themeId == th.id ? p.primary : p.borderStrong,
+                                width: widget.themeId == th.id ? 2 : 1,
+                              ),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Expanded(child: Container(height: 12, color: th.resolve(widget.isDark).bg)),
+                                    Expanded(child: Container(height: 12, color: th.resolve(widget.isDark).primary)),
+                                  ],
+                                ),
+                                const SizedBox(height: 4),
+                                Text(th.name, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                              ],
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('Show Hero Illustration'),
+                    value: widget.showHeroArt,
+                    onChanged: (v) {
+                      widget.onSetShowHero(v);
+                      setModal(() {});
+                    },
+                  ),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('Save Preferences Locally'),
+                    value: widget.storageOn,
+                    onChanged: (v) {
+                      widget.onToggleStorage(v);
+                      setModal(() {});
+                    },
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              ElevatedButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Done')),
+            ],
+          );
+        });
+      },
+    );
+  }
+
+  void _openInfoDialog(String title, String body) {
+    final p = CanonScope.of(context);
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: p.card,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.zero, side: BorderSide(color: p.primary, width: 2)),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontStyle: FontStyle.italic)),
+        content: Text(body, style: const TextStyle(height: 1.5)),
+        actions: [ElevatedButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('OK'))],
+      ),
+    );
+  }
+
+  Widget _buildToolCard(ToolDef tool, {bool compact = false}) {
+    final p = CanonScope.of(context);
+    final isStar = widget.starred.contains(tool.id);
+    return InkWell(
+      onTap: () => _openTool(tool.id),
+      child: Container(
+        padding: EdgeInsets.all(compact ? 10 : 12),
+        decoration: BoxDecoration(color: p.card, border: Border.all(color: p.border)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(tool.icon, size: 19, color: p.primary),
+                const Spacer(),
+                GestureDetector(
+                  onTap: () => widget.onToggleStar(tool.id),
+                  child: Icon(
+                    isStar ? Icons.star : Icons.star_border,
+                    size: 16,
+                    color: isStar ? const Color(0xFFC98A09) : p.mutedFg,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(tool.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 2),
+            Text(tool.desc, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: p.mutedFg)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHome() {
+    final p = CanonScope.of(context);
+    final q = _search.trim().toLowerCase();
+    final matches = q.isEmpty
+        ? const <ToolDef>[]
+        : kTools.where((t) =>
+            t.name.toLowerCase().contains(q) ||
+            t.desc.toLowerCase().contains(q) ||
+            t.keywords.any((k) => k.contains(q))).toList();
+    final heroAsset = widget.heroIdx == 0 ? 'assets/hero-2.jpg' : 'assets/hero-1.jpg';
+
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // HERO
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 18, 16, 20),
+            child: Column(
+              children: [
+                if (widget.showHeroArt) ...[
+                  Stack(
+                    children: [
+                      Container(
+                        width: double.infinity,
+                        height: 170,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFAF5E6),
+                          border: Border.all(color: p.borderStrong),
+                        ),
+                        child: Image.asset(heroAsset, fit: BoxFit.contain),
+                      ),
+                      Positioned(
+                        right: 8,
+                        bottom: 8,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                          color: p.primary,
+                          child: Text(
+                            'fahmtools',
+                            style: TextStyle(color: p.primaryFg, fontWeight: FontWeight.w700, fontStyle: FontStyle.italic, fontSize: 14),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                // Framed Omnibox
+                Container(
+                  decoration: BoxDecoration(color: p.card, border: Border.all(color: p.primary, width: 2)),
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        child: Row(
+                          children: [
+                            Icon(Icons.search, color: p.primary, size: 20),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: TextField(
+                                controller: _searchCtrl,
+                                decoration: const InputDecoration(
+                                  hintText: 'Search 26 offline tools...',
+                                  border: InputBorder.none,
+                                  enabledBorder: InputBorder.none,
+                                  focusedBorder: InputBorder.none,
+                                  fillColor: Colors.transparent,
+                                ),
+                                onChanged: (v) => setState(() => _search = v),
+                              ),
+                            ),
+                            if (_search.isNotEmpty)
+                              IconButton(
+                                icon: const Icon(Icons.close, size: 18),
+                                onPressed: () => setState(() {
+                                  _searchCtrl.clear();
+                                  _search = '';
+                                }),
+                              ),
+                          ],
+                        ),
+                      ),
+                      Container(
+                        decoration: BoxDecoration(border: Border(top: BorderSide(color: p.border))),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: InkWell(
+                                onTap: widget.onShuffleHero,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(vertical: 9),
+                                  color: p.muted,
+                                  alignment: Alignment.center,
+                                  child: const Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [Icon(Icons.shuffle, size: 14), SizedBox(width: 5), Text('Shuffle Art', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13))],
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Container(width: 1, height: 34, color: p.border),
+                            Expanded(
+                              child: InkWell(
+                                onTap: () => _openTool(kTools[Random().nextInt(kTools.length)].id),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(vertical: 9),
+                                  color: p.muted,
+                                  alignment: Alignment.center,
+                                  child: const Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [Icon(Icons.casino_outlined, size: 14), SizedBox(width: 5), Text("I'm Lucky", style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13))],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 14),
+                const Text(
+                  'A collection of small, low-stakes tools.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'No logins, no paywalls, no data collection.\n100% offline inside Android.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 13, color: p.mutedFg, height: 1.4),
+                ),
+              ],
+            ),
+          ),
+
+          if (q.isNotEmpty) ...[
+            CanonSectionHead(title: 'Matches', trailing: '${matches.length} found'),
+            if (matches.isEmpty)
+              Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text('No tools matched "$_search".', textAlign: TextAlign.center, style: TextStyle(color: p.mutedFg)),
+              )
+            else
+              _buildGrid(matches),
+          ] else ...[
+            // Starred section
+            if (widget.starred.isNotEmpty) ...[
+              CanonSectionHead(title: 'Starred', icon: Icons.star, trailing: '${widget.starred.length}'),
+              _buildGrid(widget.starred.map(findTool).whereType<ToolDef>().toList()),
+            ],
+
+            // Greatest hits
+            const CanonSectionHead(title: 'Greatest Hits', trailing: '3 picks'),
+            _buildGrid(kGreatestHits.map(findTool).whereType<ToolDef>().toList()),
+
+            // Categories
+            for (final cat in kCategories) ...[
+              Builder(builder: (_) {
+                final list = kTools.where((t) => t.categoryId == cat.id).toList();
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    CanonSectionHead(title: cat.name, icon: cat.icon, trailing: '${list.length} tools'),
+                    _buildGrid(list),
+                  ],
+                );
+              }),
+            ],
+          ],
+          const SizedBox(height: 36),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildGrid(List<ToolDef> items) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final cols = constraints.maxWidth >= 900 ? 4 : (constraints.maxWidth >= 600 ? 3 : 2);
+        return GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          padding: EdgeInsets.zero,
+          itemCount: items.length,
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: cols,
+            mainAxisExtent: 108,
+          ),
+          itemBuilder: (_, i) => _buildToolCard(items[i]),
+        );
+      },
+    );
+  }
+
+  Widget _buildWorkflows() {
+    final p = CanonScope.of(context);
+    return CanonToolScroll(
+      children: [
+        const Text('Workflows', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, fontStyle: FontStyle.italic)),
+        Text('Quick sequences combining local fahmtools utilities.', style: TextStyle(color: p.mutedFg)),
+        for (final wf in kWorkflowPresets)
+          CanonPanel(
+            title: wf.$2,
+            trailing: ElevatedButton(
+              style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6)),
+              onPressed: () => _openTool(wf.$3.first),
+              child: const Text('Start', style: TextStyle(fontSize: 12)),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(wf.$1, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (final id in wf.$3)
+                      if (findTool(id) != null)
+                        OutlinedButton.icon(
+                          onPressed: () => _openTool(id),
+                          icon: Icon(findTool(id)!.icon, size: 14),
+                          label: Text(findTool(id)!.name, style: const TextStyle(fontSize: 12)),
+                        ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildDrawer() {
+    final p = CanonScope.of(context);
+    final q = _drawerSearch.trim().toLowerCase();
+    final filtered = q.isEmpty
+        ? const <ToolDef>[]
+        : kTools.where((t) => t.name.toLowerCase().contains(q) || t.desc.toLowerCase().contains(q)).toList();
+
+    return Drawer(
+      backgroundColor: p.muted,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+      child: SafeArea(
+        child: Column(
+          children: [
+            InkWell(
+              onTap: () {
+                _openHome();
+                Navigator.of(context).pop();
+              },
+              child: Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(border: Border(bottom: BorderSide(color: p.border))),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('fahmtools', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, fontStyle: FontStyle.italic, color: p.fg)),
+                          Text('indie tools · v1.0.0', style: TextStyle(fontFamily: 'monospace', fontSize: 11, color: p.mutedFg)),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(color: const Color(0xFFFAF5E6), border: Border.all(color: p.primary, width: 2)),
+                      child: Image.asset('assets/mascot.jpg', fit: BoxFit.cover),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: TextField(
+                decoration: const InputDecoration(hintText: 'Search tools...', prefixIcon: Icon(Icons.search, size: 18)),
+                onChanged: (v) => setState(() => _drawerSearch = v),
+              ),
+            ),
+            Expanded(
+              child: ListView(
+                padding: EdgeInsets.zero,
+                children: [
+                  if (q.isNotEmpty) ...[
+                    for (final t in filtered)
+                      ListTile(
+                        dense: true,
+                        leading: Icon(t.icon, size: 18, color: p.primary),
+                        title: Text(t.name, style: const TextStyle(fontWeight: FontWeight.w600)),
+                        onTap: () {
+                          _openTool(t.id);
+                          Navigator.of(context).pop();
+                        },
+                      ),
+                  ] else ...[
+                    ListTile(
+                      dense: true,
+                      selected: _route == AppRouteKind.home,
+                      selectedTileColor: p.primary,
+                      selectedColor: p.primaryFg,
+                      leading: const Icon(Icons.home_outlined, size: 18),
+                      title: const Text('Home', style: TextStyle(fontWeight: FontWeight.w700)),
+                      onTap: () {
+                        _openHome();
+                        Navigator.of(context).pop();
+                      },
+                    ),
+                    for (final cat in kCategories)
+                      ExpansionTile(
+                        leading: Icon(cat.icon, size: 18, color: p.primary),
+                        title: Text(cat.name, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+                        children: [
+                          for (final t in kTools.where((x) => x.categoryId == cat.id))
+                            ListTile(
+                              dense: true,
+                              selected: _route == AppRouteKind.tool && _toolId == t.id,
+                              selectedTileColor: p.primary,
+                              selectedColor: p.primaryFg,
+                              contentPadding: const EdgeInsets.only(left: 44, right: 16),
+                              title: Text(t.name),
+                              onTap: () {
+                                _openTool(t.id);
+                                Navigator.of(context).pop();
+                              },
+                            ),
+                        ],
+                      ),
+                  ],
+                ],
+              ),
+            ),
+            Container(
+              decoration: BoxDecoration(border: Border(top: BorderSide(color: p.border))),
+              child: Column(
+                children: [
+                  ListTile(
+                    dense: true,
+                    leading: Icon(Icons.alt_route, size: 18, color: p.primary),
+                    title: const Text('Workflows'),
+                    onTap: () {
+                      setState(() => _route = AppRouteKind.workflows);
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                  ListTile(
+                    dense: true,
+                    leading: Icon(Icons.settings_outlined, size: 18, color: p.primary),
+                    title: const Text('Settings'),
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      _openSettingsDialog();
+                    },
+                  ),
+                  ListTile(
+                    dense: true,
+                    leading: Icon(Icons.shield_outlined, size: 18, color: p.primary),
+                    title: const Text('Privacy'),
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      _openInfoDialog('Privacy', 'Every calculation, hash, QR code, barcode, password, and JSON document runs 100% offline inside your device. Zero tracking, zero accounts, zero servers.');
+                    },
+                  ),
+                  ListTile(
+                    dense: true,
+                    leading: Icon(Icons.info_outline, size: 18, color: p.primary),
+                    title: const Text('About'),
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      _openInfoDialog('About fahmtools', 'fahmtools v1.0.0 — 26 offline utilities inspired by delphitools. Open-source and built with Flutter.');
+                    },
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = CanonScope.of(context);
+    final currentTool = _route == AppRouteKind.tool && _toolId != null ? findTool(_toolId!) : null;
+    final title = _route == AppRouteKind.home
+        ? 'fahmtools'
+        : (_route == AppRouteKind.workflows ? 'Workflows' : (currentTool?.name ?? 'Tool'));
+
+    return Scaffold(
+      backgroundColor: p.bg,
+      drawer: _buildDrawer(),
+      appBar: AppBar(
+        titleSpacing: 4,
+        title: Row(
+          children: [
+            if (currentTool != null) ...[
+              Icon(currentTool.icon, size: 18, color: p.primary),
+              const SizedBox(width: 8),
+            ],
+            Flexible(
+              child: Text(
+                title,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontStyle: _route == AppRouteKind.home ? FontStyle.italic : FontStyle.normal,
+                  fontSize: 20,
+                ),
+              ),
+            ),
+          ],
+        ),
+        actions: [
+          if (currentTool != null)
+            IconButton(
+              tooltip: 'Star tool',
+              icon: Icon(
+                widget.starred.contains(currentTool.id) ? Icons.star : Icons.star_border,
+                color: widget.starred.contains(currentTool.id) ? const Color(0xFFC98A09) : p.fg,
+              ),
+              onPressed: () => widget.onToggleStar(currentTool.id),
+            ),
+          IconButton(
+            tooltip: 'Settings',
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: _openSettingsDialog,
+          ),
+          IconButton(
+            tooltip: 'Toggle theme',
+            icon: Icon(widget.isDark ? Icons.wb_sunny_outlined : Icons.dark_mode_outlined),
+            onPressed: widget.onToggleDark,
+          ),
+        ],
+      ),
+      body: _route == AppRouteKind.home
+          ? _buildHome()
+          : (_route == AppRouteKind.workflows ? _buildWorkflows() : _buildToolBody(_toolId!)),
+    );
+  }
+}
