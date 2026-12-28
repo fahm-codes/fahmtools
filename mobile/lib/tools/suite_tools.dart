@@ -163,7 +163,7 @@ class _SubstrataSuiteToolState extends State<SubstrataSuiteTool> {
         suggestedName: 'substrata-export.png',
         mime: 'image/png',
       );
-      if (mounted) setState(() => _status = ok ? 'Exported ${w}×$h PNG.' : 'Save cancelled');
+      if (mounted) setState(() => _status = ok ? 'Exported $w×$h PNG.' : 'Save cancelled');
     }
   }
 

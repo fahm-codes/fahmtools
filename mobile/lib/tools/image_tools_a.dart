@@ -873,7 +873,7 @@ class _FaviconGennyToolState extends State<FaviconGennyTool> {
           children: [
             for (final sz in const [16, 32, 48, 64, 180, 192, 512])
               FilterChip(
-                label: Text('${sz}×$sz'),
+                label: Text('$sz×$sz'),
                 selected: _sizes.contains(sz),
                 onSelected: (v) => setState(() => v ? _sizes.add(sz) : _sizes.remove(sz)),
               ),
