@@ -40,9 +40,9 @@
 
 - **100% On-Device** — images, PDFs, audio, video, hashes, QR codes, passwords, and JWTs run locally inside your browser or phone.
 - **Zero Accounts, Zero Ads, Zero Tracking** — no sign-ups, no paywalls, no analytics, no remote servers.
-- **Full 100+ Web Tool Suite + 3 Full WASM Studios** — Substrata, Errata, Schemata, Audio & Video, PDF & Print, Images, Colour, Text, Dev Tools, Codes, Security, Calculators & more.
-- **Android Companion App (`mobile/`)** — full tool catalog in native Flutter with **26 live offline tools** and the rest clearly marked **Upcoming**.
-- **Blueprint Default + 25+ Themes** — Light & Dark modes, collapsible sidebar, smart file-drop omnibox, workflows, and printable PNG stickers.
+- **Full 108 / 108 Tool Suite + 3 WASM Studios** — Substrata, Errata, Schemata, Audio & Video, PDF & Print, Images, Social Media, Colour, Text, Dev Tools, Codes, Security, Calculators & more.
+- **Android App (`mobile/`, `v2.0.0`)** — **all 108 / 108 tools live offline** natively in Flutter across all 12 categories.
+- **Aesthetic Bento UI + Custom Themes & Fonts** — Light & Dark modes, **4 Font Styles (including Pixel)**, **7 Colour Themes**, theme-tinted wrench-`F` logo, handwritten sticker wall, and smart file-drop omnibox.
 
 ---
 
@@ -59,7 +59,19 @@ Grab the latest compiled Android APK directly from GitHub Releases:
   </a>
 </p>
 
-> Signed with debug keys for direct sideloading. Releases are built automatically by [GitHub Actions](.github/workflows/release-apk.yml) on every `v*` tag.
+> Releases are built and signed automatically by [GitHub Actions](.github/workflows/release-apk.yml) on every `v*` tag using a persistent release keystore (`KEYSTORE_BASE64`) so updates install seamlessly in place.
+
+---
+
+## FahmWorld Ecosystem
+
+| App | Repo / Source | Releases (APK) |
+| :--- | :--- | :--- |
+| **FahmTools** | [fahm-codes/fahmtools](https://github.com/fahm-codes/fahmtools) | [Latest Release](https://github.com/fahm-codes/fahmtools/releases/latest) |
+| **Fahmusic** | [fahm-codes/Fahmusic](https://github.com/fahm-codes/Fahmusic) | [Latest Release](https://github.com/fahm-codes/Fahmusic/releases/latest) |
+| **FahmLLM** | [fahm-codes/fahm-llm](https://github.com/fahm-codes/fahm-llm) | [Latest Release](https://github.com/fahm-codes/fahm-llm/releases/latest) |
+| **FahmNotes** | [fahm-codes/FahmNotes](https://github.com/fahm-codes/FahmNotes) | [Latest Release](https://github.com/fahm-codes/FahmNotes/releases/latest) |
+| **JEMS** | [fahm-codes/JEMS](https://github.com/fahm-codes/JEMS) | [Latest Release](https://github.com/fahm-codes/JEMS/releases/latest) |
 
 ---
 
